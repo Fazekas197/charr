@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@import "@nuxt/ui";
+
+@theme {
+	/* FONTS */
+	--font-sans: "DM Sans", system-ui, sans-serif;
+	--font-sencodary: "Fraunces";
+
+	/* COLORS */
+	--color-bg: #121211;
+	--color-primary: #eaefb8;
+	--color-nav: #212528;
+}
+
+:root {
+	--ui-bg: var(--color-bg);
+}
