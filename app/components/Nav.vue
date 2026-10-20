@@ -2,14 +2,27 @@
 	<div
 		class="space-x-4 flex p-2 bg-nav rounded-full fixed bottom-5 left-1/2 -translate-x-1/2"
 	>
-		<NuxtLink
-			v-for="link in links"
-			:key="link.path"
-			:to="link.path"
-			class="p-2"
-		>
-			<UIcon :name="link.icon" class="size-7 block" />
-		</NuxtLink>
+		<template v-for="link in links" :key="link.path">
+			<UDrawer v-if="link.drawer">
+				<UButton variant="link" class="p-2 text-white!">
+					<UIcon :name="link.icon" class="size-7 block" />
+				</UButton>
+
+				<template #content>
+					<div class="p-6 space-y-4">
+						<h2 class="text-2xl font-sencodary">
+							Add a new recipe
+						</h2>
+						<UButton label="Import from link" variant="outline" />
+						<UButton label="Import from text" variant="outline" />
+						<UButton label="Manual entry" variant="outline" />
+					</div>
+				</template>
+			</UDrawer>
+			<NuxtLink v-else :to="link.path" class="p-2">
+				<UIcon :name="link.icon" class="size-7 block" />
+			</NuxtLink>
+		</template>
 	</div>
 </template>
 
@@ -26,6 +39,7 @@
 		{
 			path: "/add",
 			icon: "material-symbols:add-2-rounded",
+			drawer: true,
 		},
 		{
 			path: "/history",
