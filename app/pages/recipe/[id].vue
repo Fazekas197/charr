@@ -103,10 +103,7 @@
 		</div>
 
 		<NuxtLink class="fixed bottom-5 left-4 right-4">
-			<UButton
-				label="Start Cooking"
-				class="rounded-full w-full justify-center text-lg font-sencodary"
-			/>
+			<UButton label="Start Cooking" />
 		</NuxtLink>
 	</div>
 </template>
