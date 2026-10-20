@@ -4,9 +4,10 @@
 		<RecipeCard
 			v-for="recipe in recipes"
 			:key="recipe.id"
-			img-src="./image.png"
-			title="Beef stew"
-			desc="1h prep · 3h cook"
+			:img-src="recipe.img"
+			:title="recipe.title"
+			:desc="recipe.desc"
+			:id="recipe.id"
 		/>
 	</div>
 </template>

@@ -1,5 +1,5 @@
 <template>
-	<div class="flex-1 min-w-36">
+	<NuxtLink class="flex-1 min-w-36" :to="`/recipe/${id}`">
 		<NuxtImg
 			:src="imgSrc"
 			:alt="imgAlt"
@@ -9,9 +9,9 @@
 			<p class="font-sencodary">{{ title }}</p>
 			<p class="text-xs text-white/75">{{ desc }}</p>
 		</div>
-	</div>
+	</NuxtLink>
 </template>
 
 <script setup>
-	const props = defineProps(["imgSrc", "imgAlt", "title", "desc"]);
+	const props = defineProps(["imgSrc", "imgAlt", "title", "desc", "id"]);
 </script>
