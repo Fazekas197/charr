@@ -28,7 +28,20 @@
 
 	<div class="space-y-6 px-6 py-6">
 		<!-- Title and Tags -->
-		<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
+		<div class="space-y-3">
+			<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
+			<div class="flex gap-x-2 overflow-x-auto flex-nowrap">
+				<Label
+					:text="`${formatTime(recipe.prepTime)} prep`"
+					icon="solar:clock-circle-outline"
+				/>
+				<Label
+					:text="`${formatTime(recipe.cookTime)} cook`"
+					icon="solar:clock-circle-outline"
+				/>
+				<Label v-for="tag in recipe.tags" :text="tag" />
+			</div>
+		</div>
 		<!-- Servings -->
 		<div class="flex justify-between">
 			<p class="text-lg">Servings</p>
@@ -81,7 +94,11 @@
 		<div class="space-y-3" v-if="recipe.serve_with?.length">
 			<h3 class="text-lg text-white/50">Serve with</h3>
 			<div>
-				<!-- Tags here -->
+				<Label
+					v-for="serve in recipe.serve_with"
+					:text="serve.name"
+					:link="`/recipe/${serve.id}`"
+				/>
 			</div>
 		</div>
 	</div>
@@ -94,6 +111,9 @@
 
 	const recipe = {
 		title: "Irish stew",
+		prepTime: 1800,
+		cookTime: 9000,
+		tags: ["Vita", "Batch", "Slow Cook", "Dutch Oven"],
 		servings: 4,
 		ingredients: [
 			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
@@ -119,8 +139,21 @@
 				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
 			},
 		],
-		serve_with: ["crusty bread", "green salad"],
+		serve_with: [
+			{
+				id: 10,
+				name: "Rice",
+			},
+		],
 	};
 
 	const servings = ref(recipe.servings);
+
+	function formatTime(seconds: number): string {
+		const h = Math.floor(seconds / 3600);
+		const m = Math.floor((seconds % 3600) / 60);
+		if (h && m) return `${h}h ${m}m`;
+		if (h) return `${h}h`;
+		return `${m}m`;
+	}
 </script>
