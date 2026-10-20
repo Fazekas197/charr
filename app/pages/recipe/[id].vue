@@ -26,7 +26,7 @@
 		</div>
 	</div>
 
-	<div class="space-y-6 px-6 py-6">
+	<div class="space-y-6 px-6 py-6 pb-20">
 		<!-- Title and Tags -->
 		<div class="space-y-3">
 			<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
@@ -101,6 +101,13 @@
 				/>
 			</div>
 		</div>
+
+		<NuxtLink class="fixed bottom-5 left-4 right-4">
+			<UButton
+				label="Start Cooking"
+				class="rounded-full w-full justify-center text-lg font-sencodary"
+			/>
+		</NuxtLink>
 	</div>
 </template>
 
