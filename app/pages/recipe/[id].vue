@@ -25,10 +25,102 @@
 			</div>
 		</div>
 	</div>
+
+	<div class="space-y-6 px-6 py-6">
+		<!-- Title and Tags -->
+		<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
+		<!-- Servings -->
+		<div class="flex justify-between">
+			<p class="text-lg">Servings</p>
+			<div class="flex gap-x-4">
+				<UIcon
+					name="majesticons:minus-circle-line"
+					class="size-5"
+					@click="servings > 1 ? servings-- : servings"
+				/>
+				<p>{{ servings }}</p>
+				<UIcon
+					name="akar-icons:circle-plus"
+					class="size-5"
+					@click="servings++"
+				/>
+			</div>
+		</div>
+		<!-- Ingredients -->
+		<div class="space-y-3">
+			<h3 class="text-lg text-white/50">Instructions</h3>
+			<div
+				v-for="ingredient in recipe.ingredients"
+				class="flex justify-between ml-6 border-b-2 border-white/50 space-y-2"
+			>
+				<p>{{ ingredient.name }}</p>
+				<div class="flex items-center gap-x-2">
+					<p>{{ ingredient.qty }}{{ ingredient.qty_measure }}</p>
+					<UIcon
+						v-if="ingredient.recipe_id"
+						name="charm:link-external"
+						class="size-4"
+					/>
+				</div>
+			</div>
+		</div>
+		<!-- Instructions -->
+		<div class="space-y-3">
+			<h3 class="text-lg text-white/50">Instructions</h3>
+			<div
+				v-for="instruction in recipe.instructions"
+				class="flex justify-between border-b-2 border-white/50 space-y-2 gap-x-3 pb-1"
+			>
+				<p class="font-sencodary text-xl text-primary">
+					{{ instruction.order_nr }}
+				</p>
+				<p>{{ instruction.text }}</p>
+			</div>
+		</div>
+		<!-- Serve with -->
+		<div class="space-y-3" v-if="recipe.serve_with?.length">
+			<h3 class="text-lg text-white/50">Serve with</h3>
+			<div>
+				<!-- Tags here -->
+			</div>
+		</div>
+	</div>
 </template>
 
 <script lang="ts" setup>
 	definePageMeta({
 		layout: "recipe-layout",
 	});
+
+	const recipe = {
+		title: "Irish stew",
+		servings: 4,
+		ingredients: [
+			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
+			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
+			{
+				name: "rasol de vita",
+				qty: 200,
+				qty_measure: "g",
+				recipe_id: "1",
+			},
+		],
+		instructions: [
+			{
+				order_nr: 1,
+				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
+			},
+			{
+				order_nr: 2,
+				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
+			},
+			{
+				order_nr: 3,
+				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
+			},
+		],
+		serve_with: ["crusty bread", "green salad"],
+	};
+
+	const servings = ref(recipe.servings);
 </script>
