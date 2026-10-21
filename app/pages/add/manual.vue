@@ -1,14 +1,6 @@
 <template>
-	<div class="space-y-4">
-		<div class="flex items-baseline gap-x-2">
-			<NuxtLink to="/">
-				<UIcon
-					name="material-symbols:cancel-outline-rounded"
-					class="size-7"
-				/>
-			</NuxtLink>
-			<h1 class="font-sencodary text-4xl">New recipe</h1>
-		</div>
+	<NuxtLayout name="add-recipe">
+		<template #header>New recipe</template>
 
 		<UForm class="space-y-4">
 			<label
@@ -98,13 +90,13 @@
 			<UFormField label="Source">
 				<UInput placeholder="Add a source link" size="xl" />
 			</UFormField>
-
-			<UButton label="Import Recipe" type="submit" />
 		</UForm>
-	</div>
+	</NuxtLayout>
 </template>
 
 <script setup>
+	definePageMeta({ layout: false });
+
 	const photoFile = ref(null);
 
 	function onPhotoChange(event) {

@@ -1,14 +1,6 @@
 <template>
-	<div class="space-y-4">
-		<div class="flex items-baseline gap-x-2">
-			<NuxtLink to="/">
-				<UIcon
-					name="material-symbols:cancel-outline-rounded"
-					class="size-7"
-				/>
-			</NuxtLink>
-			<h1 class="font-sencodary text-4xl">From text</h1>
-		</div>
+	<NuxtLayout name="add-recipe">
+		<template #header>From text</template>
 
 		<UFormField
 			class="text-white/50"
@@ -20,7 +12,9 @@
 		<UFormField class="text-white/50" label="Source link (optional)">
 			<UInput placeholder="Paste a link" size="xl" />
 		</UFormField>
-
-		<UButton label="Import Recipe" />
-	</div>
+	</NuxtLayout>
 </template>
+
+<script setup>
+	definePageMeta({ layout: false });
+</script>
