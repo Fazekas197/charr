@@ -22,5 +22,16 @@ export default defineAppConfig({
 				},
 			},
 		},
+		textarea: {
+			slots: {
+				root: "w-full",
+				base: "rounded-xl placeholder:text-white/40",
+			},
+			variants: {
+				variant: {
+					outline: "ring-white px-3 py-2",
+				},
+			},
+		},
 	},
 });

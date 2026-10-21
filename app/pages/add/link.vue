@@ -13,9 +13,8 @@
 		<UFormField
 			class="text-white/50"
 			label="Youtube, tik tok, reels or website link"
-			size="lg"
 		>
-			<UInput placeholder="Paste a link" />
+			<UInput placeholder="Paste a link" size="xl" />
 		</UFormField>
 
 		<UButton label="Import Recipe" />

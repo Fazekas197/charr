@@ -22,7 +22,11 @@
 							variant="outline"
 							@click="navigate('/add/link')"
 						/>
-						<UButton label="Import from text" variant="outline" />
+						<UButton
+							label="Import from text"
+							variant="outline"
+							@click="navigate('/add/text')"
+						/>
 						<UButton label="Manual entry" variant="outline" />
 					</div>
 				</template>
