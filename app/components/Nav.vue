@@ -27,7 +27,11 @@
 							variant="outline"
 							@click="navigate('/add/text')"
 						/>
-						<UButton label="Manual entry" variant="outline" />
+						<UButton
+							label="Manual entry"
+							variant="outline"
+							@click="navigate('/add/manual')"
+						/>
 					</div>
 				</template>
 			</UDrawer>

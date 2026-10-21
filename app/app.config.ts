@@ -33,5 +33,17 @@ export default defineAppConfig({
 				},
 			},
 		},
+		select: {
+			slots: {
+				base: "rounded-xl  w-full",
+				placeholder: "text-white/40",
+				trailingIcon: "text-white",
+			},
+			variants: {
+				variant: {
+					outline: "ring-white px-3 py-2",
+				},
+			},
+		},
 	},
 });
