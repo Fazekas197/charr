@@ -3,8 +3,12 @@
 		class="space-x-4 flex p-2 bg-nav rounded-full fixed bottom-5 left-1/2 -translate-x-1/2"
 	>
 		<template v-for="link in links" :key="link.path">
-			<UDrawer v-if="link.drawer">
-				<UButton variant="link" class="p-2 text-white!">
+			<UDrawer v-if="link.drawer" v-model:open="isDrawerOpen">
+				<UButton
+					variant="link"
+					class="p-2 text-white!"
+					@click="isDrawerOpen = true"
+				>
 					<UIcon :name="link.icon" class="size-7 block" />
 				</UButton>
 
@@ -13,7 +17,11 @@
 						<h2 class="text-2xl font-sencodary">
 							Add a new recipe
 						</h2>
-						<UButton label="Import from link" variant="outline" />
+						<UButton
+							label="Import from link"
+							variant="outline"
+							@click="navigate('/add/link')"
+						/>
 						<UButton label="Import from text" variant="outline" />
 						<UButton label="Manual entry" variant="outline" />
 					</div>
@@ -27,6 +35,13 @@
 </template>
 
 <script setup>
+	const isDrawerOpen = ref(false);
+
+	function navigate(path) {
+		isDrawerOpen.value = false;
+		navigateTo(path);
+	}
+
 	const links = [
 		{
 			path: "/",
