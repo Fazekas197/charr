@@ -110,9 +110,7 @@
 </template>
 
 <script lang="ts" setup>
-	definePageMeta({
-		layout: "recipe-layout",
-	});
+	definePageMeta({ layout: false });
 
 	const recipe = {
 		title: "Irish stew",
