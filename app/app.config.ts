@@ -10,5 +10,17 @@ export default defineAppConfig({
 				},
 			},
 		},
+		formField: { slots: { label: "text-white/50 text-base" } },
+		input: {
+			slots: {
+				root: "w-full",
+				base: "rounded-xl placeholder:text-white/40",
+			},
+			variants: {
+				variant: {
+					outline: "ring-white px-3 py-2",
+				},
+			},
+		},
 	},
 });
