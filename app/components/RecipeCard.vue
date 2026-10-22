@@ -1,5 +1,8 @@
 <template>
-	<NuxtLink class="flex-1 min-w-36" :to="`/recipe/${id}`">
+	<NuxtLink
+		class="flex-1 min-w-36"
+		:to="isCollection ? `/collections/${id}` : `/recipe/${id}`"
+	>
 		<NuxtImg
 			:src="imgSrc"
 			:alt="imgAlt"
@@ -13,5 +16,12 @@
 </template>
 
 <script setup>
-	const props = defineProps(["imgSrc", "imgAlt", "title", "desc", "id"]);
+	const props = defineProps([
+		"imgSrc",
+		"imgAlt",
+		"title",
+		"desc",
+		"id",
+		"isCollection",
+	]);
 </script>
