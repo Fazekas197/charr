@@ -65,7 +65,7 @@
 			drawer: true,
 		},
 		{
-			path: "/history",
+			path: "/journal",
 			icon: "material-symbols:book-outline",
 		},
 	];
