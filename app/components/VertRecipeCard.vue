@@ -1,5 +1,5 @@
 <template>
-	<div class="flex gap-x-3 items-center pb-3 w-full border-b border-white/50">
+	<div class="flex gap-x-3 items-center py-3 w-full border-b border-white/50">
 		<img
 			:src="imgSrc"
 			alt=""
