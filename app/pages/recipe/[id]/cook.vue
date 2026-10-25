@@ -1,6 +1,16 @@
 <template>
 	<div class="space-y-4 p-8">
-		<h1 class="font-sencodary text-4xl">From a link</h1>
+		<header class="flex items-baseline gap-x-2">
+			<NuxtLink to="/">
+				<UIcon
+					name="material-symbols:cancel-outline-rounded"
+					class="size-7"
+				/>
+			</NuxtLink>
+			<h1 class="font-sencodary text-4xl">
+				{{ recipe.title }}
+			</h1>
+		</header>
 		<div class="space-y-4">
 			<div class="space-y-1">
 				<p class="text-white/50">
