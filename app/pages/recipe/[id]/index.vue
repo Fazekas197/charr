@@ -103,7 +103,10 @@
 			</div>
 		</div>
 
-		<NuxtLink class="fixed bottom-5 left-4 right-4">
+		<NuxtLink
+			class="fixed bottom-5 left-4 right-4"
+			:to="`/recipe/${useRoute().params.id}/cook `"
+		>
 			<UButton label="Start Cooking" />
 		</NuxtLink>
 	</div>
