@@ -83,10 +83,7 @@
 			</template>
 
 			<template #timer>
-				<div class="space-y-3">
-					<p class="text-center text-7xl">00:10:00</p>
-					<UButton label="Start" />
-				</div>
+				<Timer />
 			</template>
 		</UTabs>
 	</div>
@@ -110,6 +107,7 @@
 		},
 	];
 
+	const currentStepIndex = ref(0);
 	const recipe = {
 		title: "Beef Stew",
 		steps: [
@@ -141,6 +139,4 @@
 			},
 		],
 	};
-
-	const currentStepIndex = ref(0);
 </script>
