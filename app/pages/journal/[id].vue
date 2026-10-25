@@ -32,6 +32,8 @@
 		<div class="space-y-3">
 			<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
 			<div class="flex gap-x-2 overflow-x-auto flex-nowrap">
+				<Label :text="recipe.cookDate" />
+				<Label text="recipe" :link="`/recipe/${recipe.id}`" />
 				<Label
 					:text="`${formatTime(recipe.prepTime)} prep`"
 					icon="solar:clock-circle-outline"
@@ -43,33 +45,26 @@
 				<Label v-for="tag in recipe.tags" :text="tag" />
 			</div>
 		</div>
-		<!-- Servings -->
-		<div class="flex justify-between">
-			<p class="text-lg">Servings</p>
-			<div class="flex gap-x-4">
-				<UIcon
-					name="majesticons:minus-circle-line"
-					class="size-5"
-					@click="servings > 1 ? servings-- : servings"
-				/>
-				<p>{{ servings }}</p>
-				<UIcon
-					name="akar-icons:circle-plus"
-					class="size-5"
-					@click="servings++"
-				/>
-			</div>
-		</div>
+
 		<!-- Ingredients -->
 		<div class="space-y-3">
-			<h3 class="text-lg text-white/50">Instructions</h3>
+			<h3 class="text-lg text-white/50">Ingredients</h3>
 			<div
 				v-for="ingredient in recipe.ingredients"
 				class="flex justify-between ml-6 border-b-2 border-white/50 space-y-2"
 			>
 				<p>{{ ingredient.name }}</p>
 				<div class="flex items-center gap-x-2">
-					<p>{{ ingredient.qty }}{{ ingredient.qty_measure }}</p>
+					<p
+						:class="{
+							'text-white/50 line-through': ingredient.new_qty,
+						}"
+					>
+						{{ ingredient.qty }}{{ ingredient.qty_measure }}
+					</p>
+					<p v-if="ingredient.new_qty">
+						{{ ingredient.new_qty }}{{ ingredient.qty_measure }}
+					</p>
 					<UIcon
 						v-if="ingredient.recipe_id"
 						name="charm:link-external"
@@ -88,27 +83,17 @@
 				<p class="font-sencodary text-xl text-primary">
 					{{ instruction.order_nr }}
 				</p>
-				<p>{{ instruction.text }}</p>
+				<div class="space-y-2">
+					<p>{{ instruction.text }}</p>
+					<p
+						v-if="instruction.note"
+						class="bg-nav px-3 py-2 rounded-2xl italic text-sm mb-2"
+					>
+						{{ instruction.note }}
+					</p>
+				</div>
 			</div>
 		</div>
-		<!-- Serve with -->
-		<div class="space-y-3" v-if="recipe.serve_with?.length">
-			<h3 class="text-lg text-white/50">Serve with</h3>
-			<div>
-				<Label
-					v-for="serve in recipe.serve_with"
-					:text="serve.name"
-					:link="`/recipe/${serve.id}`"
-				/>
-			</div>
-		</div>
-
-		<NuxtLink
-			class="fixed bottom-5 left-4 right-4"
-			:to="`/recipe/${useRoute().params.id}/cook `"
-		>
-			<UButton label="Start Cooking" />
-		</NuxtLink>
 	</div>
 </template>
 
@@ -116,6 +101,8 @@
 	definePageMeta({ layout: false });
 
 	const recipe = {
+		id: 1,
+		cookDate: "12.10.2026",
 		title: "Irish stew",
 		prepTime: 1800,
 		cookTime: 9000,
@@ -123,7 +110,7 @@
 		servings: 4,
 		ingredients: [
 			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
-			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
+			{ name: "rasol de vita", qty: 200, qty_measure: "g", new_qty: 400 },
 			{
 				name: "rasol de vita",
 				qty: 200,
@@ -139,6 +126,7 @@
 			{
 				order_nr: 2,
 				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
+				note: "Seared in two batches, the pot was too crowded.",
 			},
 			{
 				order_nr: 3,
