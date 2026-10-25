@@ -45,5 +45,38 @@ export default defineAppConfig({
 				},
 			},
 		},
+		tabs: {
+			slots: {
+				list: "relative flex group",
+				trigger: "rounded-full",
+			},
+			variants: {
+				variant: {
+					pill: {
+						list: "bg-elevated rounded-full",
+						indicator: "rounded-full shadow-xs",
+					},
+				},
+				orientation: {
+					horizontal: {
+						list: "w-auto fixed bottom-5 left-1/2 -translate-x-1/2 z-50 shadow-lg",
+					},
+				},
+				// size: {
+				// 	md: {
+				// 		trigger: "px-4 py-2  gap-1.5",
+				// 	},
+				// },
+			},
+			compoundVariants: [
+				{
+					orientation: "horizontal",
+					variant: "pill",
+					class: {
+						indicator: "inset-y-0",
+					},
+				},
+			],
+		},
 	},
 });

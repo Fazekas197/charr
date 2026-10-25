@@ -14,7 +14,7 @@
 
 		<UTabs :items="items">
 			<template #ingredients>
-				<div class="space-y-2">
+				<div class="space-y-3">
 					<h3 class="text-lg text-white/50">Instructions</h3>
 					<div
 						v-for="ingredient in recipe.ingredients"
@@ -83,7 +83,7 @@
 			</template>
 
 			<template #timer>
-				<div>
+				<div class="space-y-3">
 					<p class="text-center text-7xl">00:10:00</p>
 					<UButton label="Start" />
 				</div>
