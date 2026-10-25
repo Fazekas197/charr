@@ -7,14 +7,19 @@
 		class="space-y-2"
 	>
 		<h2 class="text-base text-white/50">{{ month }}</h2>
-		<VertRecipeCard
+
+		<NuxtLink
 			v-for="recipe in entries"
 			:key="recipe.id"
-			:img-src="recipe.img"
-			:title="recipe.title"
-			:date="recipe.date"
-			:changes="recipe.changes"
-		/>
+			:to="`/journal/${recipe.id}`"
+		>
+			<VertRecipeCard
+				:img-src="recipe.img"
+				:title="recipe.title"
+				:date="recipe.date"
+				:changes="recipe.changes"
+			/>
+		</NuxtLink>
 	</div>
 </template>
 
