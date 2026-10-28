@@ -15,11 +15,15 @@
 		<div
 			class="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4"
 		>
-			<NuxtLink to="/">
+			<button
+				@click="$router.back()"
+				class="flex items-center hover:opacity-75 transition-opacity"
+			>
 				<UIcon
 					name="material-symbols:arrow-circle-left-outline-rounded"
 					class="size-8"
-			/></NuxtLink>
+				/>
+			</button>
 			<div class="flex items-center gap-3">
 				<UIcon name="material-symbols:history-rounded" class="size-8" />
 				<UIcon name="i-heroicons-ellipsis-vertical" class="size-8" />
