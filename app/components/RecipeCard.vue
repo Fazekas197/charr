@@ -1,6 +1,6 @@
 <template>
 	<NuxtLink
-		class="flex-1 min-w-36"
+		class="flex-1 min-w-36 max-w-36"
 		:to="isCollection ? `/collections/${id}` : `/recipe/${id}`"
 	>
 		<NuxtImg
