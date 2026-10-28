@@ -9,7 +9,7 @@ export const recipesQuery = (
 		.from("recipes")
 		.select(
 			`*,
-            recipes_tags(tags(name)),
+            recipes_tags(tags(id, name)),
             recipes_collections(collections(id, name)),
             recipe_ingredients!recipe_id(
                 *,
@@ -36,7 +36,7 @@ export function toRecipeDetail(r: RecipeRow): RecipeDetail {
 		initialServings: r.initial_servings ?? 1,
 		img_path: r.img_path,
 		tags: r.recipes_tags.flatMap((row) =>
-			row.tags?.name ? [row.tags.name] : [],
+			row.tags ? [{ id: row.tags.id, name: row.tags.name ?? "" }] : [],
 		),
 		collections: r.recipes_collections.flatMap((row) =>
 			row.collections

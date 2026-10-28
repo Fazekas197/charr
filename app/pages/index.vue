@@ -1,8 +1,17 @@
 <template>
 	<h1 class="text-4xl font-sencodary">All Recipes</h1>
+	<div class="flex gap-x-2 overflow-x-auto flex-nowrap">
+		<Label
+			v-for="tag in tagStore.tags"
+			:key="tag.id"
+			:text="tag.name"
+			:is-active="selectedTagIds.includes(tag.id)"
+			@click="toggleTag(tag.id)"
+		/>
+	</div>
 	<div class="flex flex-wrap gap-4">
 		<RecipeCard
-			v-for="recipe in store.recipes"
+			v-for="recipe in filteredRecipes"
 			:key="recipe.id"
 			:img-src="useRecipeImage(recipe.img_path)"
 			:title="recipe.name"
@@ -12,7 +21,25 @@
 	</div>
 </template>
 
-<script setup>
-	const store = useRecipeStore();
-	await callOnce(() => store.fetchRecipes());
+<script setup lang="ts">
+	const recipeStore = useRecipeStore();
+	const tagStore = useTagStore();
+
+	await callOnce(async () => {
+		await Promise.all([recipeStore.fetchRecipes(), tagStore.fetchTags()]);
+	});
+
+	const selectedTagIds = ref<number[]>([]);
+
+	function toggleTag(id: number) {
+		selectedTagIds.value = selectedTagIds.value.includes(id)
+			? selectedTagIds.value.filter((t) => t !== id)
+			: [...selectedTagIds.value, id];
+	}
+
+	const filteredRecipes = computed(() =>
+		recipeStore.recipes.filter((r) =>
+			selectedTagIds.value.every((id) => r.tags.some((t) => t.id === id)),
+		),
+	);
 </script>
