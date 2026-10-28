@@ -1,5 +1,12 @@
 <template>
-	<h1 class="text-4xl font-sencodary">{{ collection }}</h1>
+	<div class="flex items-baseline gap-x-2">
+		<NuxtLink to="/collections">
+			<UIcon
+				name="material-symbols:arrow-circle-left-outline-rounded"
+				class="size-7"
+		/></NuxtLink>
+		<h1 class="text-4xl font-sencodary">{{ collection }}</h1>
+	</div>
 	<div class="flex flex-wrap gap-4">
 		<RecipeCard
 			v-for="recipe in recipes"
