@@ -33,11 +33,11 @@
 			<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
 			<div class="flex gap-x-2 overflow-x-auto flex-nowrap">
 				<Label
-					:text="`${formatTime(recipe.prepTime)} prep`"
+					:text="`${useFormatTime(recipe.prepTime)} prep`"
 					icon="solar:clock-circle-outline"
 				/>
 				<Label
-					:text="`${formatTime(recipe.cookTime)} cook`"
+					:text="`${useFormatTime(recipe.cookTime)} cook`"
 					icon="solar:clock-circle-outline"
 				/>
 				<Label v-for="tag in recipe.tags" :text="tag" />
@@ -154,12 +154,4 @@
 	};
 
 	const servings = ref(recipe.servings);
-
-	function formatTime(seconds: number): string {
-		const h = Math.floor(seconds / 3600);
-		const m = Math.floor((seconds % 3600) / 60);
-		if (h && m) return `${h}h ${m}m`;
-		if (h) return `${h}h`;
-		return `${m}m`;
-	}
 </script>

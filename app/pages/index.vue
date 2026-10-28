@@ -6,7 +6,7 @@
 			:key="recipe.id"
 			:img-src="recipe.img"
 			:title="recipe.name"
-			:desc="recipe.desc"
+			:desc="`${useFormatTime(recipe.prepTimeInSec)} prep · ${useFormatTime(recipe.cookTimeInSec)} cook`"
 			:id="recipe.id"
 		/>
 	</div>
@@ -15,31 +15,4 @@
 <script setup>
 	const store = useRecipeStore();
 	await callOnce(() => store.fetchRecipes());
-
-	const recipes = [
-		{
-			id: 1,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-		{
-			id: 2,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-		{
-			id: 3,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-		{
-			id: 4,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-	];
 </script>
