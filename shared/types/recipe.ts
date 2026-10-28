@@ -1,6 +1,6 @@
 export type RecipeDetail = {
 	id: number;
-	title: string;
+	name: string;
 	prepTimeInSec: number;
 	cookTimeInSec: number;
 	initialServings: number;
@@ -13,6 +13,6 @@ export type RecipeDetail = {
 		qty_measurement: string | null;
 		recipe_id?: number;
 	}[];
-	instructions: { order_nr: number; text: string }[];
+	steps: { step_nr: number; text: string }[];
 	serve_with: { id: number; name: string }[];
 };

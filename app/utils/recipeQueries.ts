@@ -1,0 +1,60 @@
+import type { QueryData, SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "~~/shared/types/database.types";
+
+export const recipesQuery = (
+	supabase: SupabaseClient<Database>,
+	profileId: string,
+) =>
+	supabase
+		.from("recipes")
+		.select(
+			`*,
+            recipes_tags(tags(name)),
+            recipes_collections(collections(name)),
+            recipe_ingredients!recipe_id(
+                *,
+                linked:recipes!recipe_as_ingredient(id, name)
+            ),
+            recipe_steps(*),
+            recipe_serves_with!primary_recipe(
+                serves:recipes!serves_with(id, name)
+            )
+            `,
+		)
+		.eq("profile_id", profileId)
+		.order("created_at", { ascending: false })
+		.order("step_nr", { referencedTable: "recipe_steps" });
+
+type RecipeRow = QueryData<ReturnType<typeof recipesQuery>>[number];
+
+export function toRecipeDetail(r: RecipeRow): RecipeDetail {
+	return {
+		id: r.id,
+		name: r.name ?? "",
+		prepTimeInSec: r.prep_time_in_sec ?? 0,
+		cookTimeInSec: r.cook_time_in_sec ?? 0,
+		initialServings: r.initial_servings ?? 1,
+		img_path: r.img_path,
+		tags: r.recipes_tags.flatMap((row) =>
+			row.tags?.name ? [row.tags.name] : [],
+		),
+		collections: r.recipes_collections.flatMap((row) =>
+			row.collections?.name ? [row.collections.name] : [],
+		),
+		ingredients: r.recipe_ingredients.map((ing) => ({
+			name: ing.linked?.name ?? ing.name ?? "",
+			qty: ing.qty ?? 0,
+			qty_measurement: ing.qty_measurement ?? "",
+			recipe_id: ing.linked?.id,
+		})),
+		steps: r.recipe_steps.map((step) => ({
+			step_nr: step.step_nr,
+			text: step.step_text ?? "",
+		})),
+		serve_with: r.recipe_serves_with.flatMap((row) =>
+			row.serves
+				? [{ id: row.serves.id, name: row.serves.name ?? "" }]
+				: [],
+		),
+	};
+}
