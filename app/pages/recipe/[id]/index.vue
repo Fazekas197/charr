@@ -115,9 +115,19 @@
 <script lang="ts" setup>
 	definePageMeta({ layout: false });
 	const route = useRoute();
+	const id = Number(route.params.id);
 
 	const recipeStore = useRecipeStore();
-	const recipe = recipeStore.getRecipeById(Number(route.params.id));
+	await callOnce(`recipe-${id}`, () => recipeStore.fetchRecipeById(id));
 
-	const servings = ref(recipe?.initialServings ?? 1);
+	const recipe = computed(() => recipeStore.getRecipeById(id));
+
+	if (!recipe.value) {
+		throw createError({
+			statusCode: 404,
+			statusMessage: "Recipe not found",
+		});
+	}
+
+	const servings = ref(recipe?.value.initialServings ?? 1);
 </script>

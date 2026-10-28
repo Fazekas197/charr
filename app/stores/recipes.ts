@@ -17,5 +17,21 @@ export const useRecipeStore = defineStore("recipes", () => {
 		return recipes.value.find((r) => r.id === id);
 	}
 
-	return { recipes, fetchRecipes, getRecipeById };
+	async function fetchRecipeById(id: number) {
+		const cached = getRecipeById(id);
+		if (cached) return cached;
+
+		const { data, error } = await recipesQuery(supabase, useProfileId())
+			.eq("id", id)
+			.maybeSingle();
+
+		if (error) throw error;
+		if (!data) return null;
+
+		const recipe = toRecipeDetail(data);
+		recipes.value.push(recipe);
+		return recipe;
+	}
+
+	return { recipes, fetchRecipes, getRecipeById, fetchRecipeById };
 });
