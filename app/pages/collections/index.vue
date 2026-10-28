@@ -4,7 +4,7 @@
 		<RecipeCard
 			v-for="collection in collectionStore.collections"
 			:key="collection.id"
-			:img-src="collection.img"
+			:img-src="useRecipeImage(collection.imgPath)"
 			:title="collection.name"
 			:desc="`${collection.recipeCount} recipes`"
 			:id="collection.id"

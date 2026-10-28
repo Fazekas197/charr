@@ -8,20 +8,25 @@ export const collectionQuery = (
 ) =>
 	supabase
 		.from("collections")
-		.select(
-			`
-        id, name, recipes_collections(count)
-    `,
-		)
+		.select("id, name, recipes_collections(created_at, recipes(img_path))")
 		.eq("profile_id", profileId)
-		.order("name");
+		.order("name")
+		.order("created_at", {
+			referencedTable: "recipes_collections",
+			ascending: true,
+		});
 
 type CollectionRow = QueryData<ReturnType<typeof collectionQuery>>[number];
 
 export function toCollection(r: CollectionRow): Collection {
+	const links = r.recipes_collections;
+
 	return {
 		id: r.id,
 		name: r.name ?? "",
-		recipeCount: r.recipes_collections[0]?.count ?? 0,
+		recipeCount: links.length,
+		imgPath:
+			links.find((l) => l.recipes?.img_path)?.recipes?.img_path ??
+			"collectionCover.png",
 	};
 }
