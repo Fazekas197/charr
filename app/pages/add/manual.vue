@@ -33,6 +33,7 @@
 					placeholder="Link existing recipe"
 					class="mt-2"
 					size="xl"
+					:items="recipeStore.recipes.map((r) => r.name)"
 				/>
 			</UFormField>
 
@@ -96,6 +97,10 @@
 
 <script setup>
 	definePageMeta({ layout: false });
+	const recipeStore = useRecipeStore();
+	await callOnce(async () => {
+		await recipeStore.fetchRecipes();
+	});
 
 	const photoFile = ref(null);
 
