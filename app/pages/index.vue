@@ -4,7 +4,7 @@
 		<RecipeCard
 			v-for="recipe in store.recipes"
 			:key="recipe.id"
-			:img-src="recipe.img"
+			:img-src="useRecipeImage(recipe.img_path)"
 			:title="recipe.name"
 			:desc="`${useFormatTime(recipe.prepTimeInSec)} prep · ${useFormatTime(recipe.cookTimeInSec)} cook`"
 			:id="recipe.id"
