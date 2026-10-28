@@ -13,5 +13,9 @@ export const useRecipeStore = defineStore("recipes", () => {
 		recipes.value = data.map(toRecipeDetail);
 	}
 
-	return { recipes, fetchRecipes };
+	function getRecipeById(id: number) {
+		return recipes.value.find((r) => r.id === id);
+	}
+
+	return { recipes, fetchRecipes, getRecipeById };
 });

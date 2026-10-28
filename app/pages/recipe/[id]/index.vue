@@ -1,7 +1,7 @@
 <template>
 	<div class="relative h-[40vh]">
 		<img
-			src="/image.png"
+			:src="useRecipeImage(recipe?.img_path) || ''"
 			alt=""
 			class="rounded-b-4xl w-full h-full object-cover"
 		/>
@@ -30,17 +30,17 @@
 	<div class="space-y-6 px-6 py-6 pb-20">
 		<!-- Title and Tags -->
 		<div class="space-y-3">
-			<h1 class="font-sencodary text-4xl">{{ recipe.title }}</h1>
+			<h1 class="font-sencodary text-4xl">{{ recipe?.name }}</h1>
 			<div class="flex gap-x-2 overflow-x-auto flex-nowrap">
 				<Label
-					:text="`${useFormatTime(recipe.prepTime)} prep`"
+					:text="`${useFormatTime(recipe?.prepTimeInSec ?? 0)} prep`"
 					icon="solar:clock-circle-outline"
 				/>
 				<Label
-					:text="`${useFormatTime(recipe.cookTime)} cook`"
+					:text="`${useFormatTime(recipe?.cookTimeInSec ?? 0)} cook`"
 					icon="solar:clock-circle-outline"
 				/>
-				<Label v-for="tag in recipe.tags" :text="tag" />
+				<Label v-for="tag in recipe?.tags" :text="tag" />
 			</div>
 		</div>
 		<!-- Servings -->
@@ -64,7 +64,7 @@
 		<div class="space-y-3">
 			<h3 class="text-lg text-white/50">Instructions</h3>
 			<div
-				v-for="ingredient in recipe.ingredients"
+				v-for="ingredient in recipe?.ingredients"
 				class="flex justify-between ml-6 border-b-2 border-white/50 space-y-2"
 			>
 				<p>{{ ingredient.name }}</p>
@@ -82,21 +82,21 @@
 		<div class="space-y-3">
 			<h3 class="text-lg text-white/50">Instructions</h3>
 			<div
-				v-for="instruction in recipe.instructions"
+				v-for="step in recipe?.steps"
 				class="flex justify-between border-b-2 border-white/50 space-y-2 gap-x-3 pb-1"
 			>
 				<p class="font-sencodary text-xl text-primary">
-					{{ instruction.order_nr }}
+					{{ step.step_nr }}
 				</p>
-				<p>{{ instruction.text }}</p>
+				<p>{{ step.text }}</p>
 			</div>
 		</div>
 		<!-- Serve with -->
-		<div class="space-y-3" v-if="recipe.serve_with?.length">
+		<div class="space-y-3" v-if="recipe?.serve_with?.length">
 			<h3 class="text-lg text-white/50">Serve with</h3>
 			<div>
 				<Label
-					v-for="serve in recipe.serve_with"
+					v-for="serve in recipe?.serve_with"
 					:text="serve.name"
 					:link="`/recipe/${serve.id}`"
 				/>
@@ -114,44 +114,10 @@
 
 <script lang="ts" setup>
 	definePageMeta({ layout: false });
+	const route = useRoute();
 
-	const recipe = {
-		title: "Irish stew",
-		prepTime: 1800,
-		cookTime: 9000,
-		tags: ["Vita", "Batch", "Slow Cook", "Dutch Oven"],
-		servings: 4,
-		ingredients: [
-			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
-			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
-			{
-				name: "rasol de vita",
-				qty: 200,
-				qty_measure: "g",
-				recipe_id: "1",
-			},
-		],
-		instructions: [
-			{
-				order_nr: 1,
-				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
-			},
-			{
-				order_nr: 2,
-				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
-			},
-			{
-				order_nr: 3,
-				text: "Preincalzeste dutch oven-ul si adauga 2 linguri de ulie",
-			},
-		],
-		serve_with: [
-			{
-				id: 10,
-				name: "Rice",
-			},
-		],
-	};
+	const recipeStore = useRecipeStore();
+	const recipe = recipeStore.getRecipeById(Number(route.params.id));
 
-	const servings = ref(recipe.servings);
+	const servings = ref(recipe?.initialServings ?? 1);
 </script>
