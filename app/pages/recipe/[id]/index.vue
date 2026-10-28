@@ -44,7 +44,7 @@
 					:text="`${useFormatTime(recipe?.cookTimeInSec ?? 0)} cook`"
 					icon="solar:clock-circle-outline"
 				/>
-				<Label v-for="tag in recipe?.tags" :text="tag" />
+				<Label v-for="tag in recipe?.tags" :text="tag.name" />
 			</div>
 		</div>
 		<!-- Servings -->
@@ -74,11 +74,12 @@
 				<p>{{ ingredient.name }}</p>
 				<div class="flex items-center gap-x-2">
 					<p>{{ ingredient.qty }}{{ ingredient.qty_measurement }}</p>
-					<UIcon
+					<NuxtLink
 						v-if="ingredient.recipe_id"
-						name="charm:link-external"
-						class="size-4"
-					/>
+						:to="`/recipe/${ingredient.recipe_id}`"
+					>
+						<UIcon name="charm:link-external" class="size-4" />
+					</NuxtLink>
 				</div>
 			</div>
 		</div>
