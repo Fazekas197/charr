@@ -1,3 +1,5 @@
+import type { Collection } from "./collection";
+
 export type RecipeDetail = {
 	id: number;
 	name: string;
@@ -6,7 +8,7 @@ export type RecipeDetail = {
 	initialServings: number;
 	img_path: string | null;
 	tags: string[];
-	collections: string[];
+	collections: Pick<Collection, "id" | "name">[];
 	ingredients: {
 		name: string;
 		qty: number | null;

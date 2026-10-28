@@ -5,46 +5,32 @@
 				name="material-symbols:arrow-circle-left-outline-rounded"
 				class="size-7"
 		/></NuxtLink>
-		<h1 class="text-4xl font-sencodary">{{ collection }}</h1>
+		<h1 class="text-4xl font-sencodary">{{ collection.name }}</h1>
 	</div>
 	<div class="flex flex-wrap gap-4">
 		<RecipeCard
 			v-for="recipe in recipes"
 			:key="recipe.id"
-			:img-src="recipe.img"
-			:title="recipe.title"
-			:desc="recipe.desc"
+			:img-src="useRecipeImage(recipe.img_path)"
+			:title="recipe.name"
+			:desc="`${useFormatTime(recipe.prepTimeInSec)} prep · ${useFormatTime(recipe.cookTimeInSec)} cook`"
 			:id="recipe.id"
 		/>
 	</div>
 </template>
 
 <script setup>
-	const collection = "Stews";
-	const recipes = [
-		{
-			id: 1,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-		{
-			id: 2,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-		{
-			id: 3,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-		{
-			id: 4,
-			img: "./image.png",
-			title: "Beef stew",
-			desc: "1h prep · 3h cook",
-		},
-	];
+	const id = Number(useRoute().params.id);
+	const collectionStore = useCollectionStore();
+	const recipeStore = useRecipeStore();
+
+	await callOnce(`collection-${id}`, async () => {
+		await Promise.all([
+			collectionStore.fetchCollectionById(id),
+			recipeStore.fetchRecipes(),
+		]);
+	});
+
+	const collection = computed(() => collectionStore.getCollectionById(id));
+	const recipes = computed(() => recipeStore.getRecipesByCollection(id));
 </script>

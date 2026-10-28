@@ -10,7 +10,7 @@ export const recipesQuery = (
 		.select(
 			`*,
             recipes_tags(tags(name)),
-            recipes_collections(collections(name)),
+            recipes_collections(collections(id, name)),
             recipe_ingredients!recipe_id(
                 *,
                 linked:recipes!recipe_as_ingredient(id, name)
@@ -39,7 +39,9 @@ export function toRecipeDetail(r: RecipeRow): RecipeDetail {
 			row.tags?.name ? [row.tags.name] : [],
 		),
 		collections: r.recipes_collections.flatMap((row) =>
-			row.collections?.name ? [row.collections.name] : [],
+			row.collections
+				? [{ id: row.collections.id, name: row.collections.name ?? "" }]
+				: [],
 		),
 		ingredients: r.recipe_ingredients.map((ing) => ({
 			name: ing.linked?.name ?? ing.name ?? "",

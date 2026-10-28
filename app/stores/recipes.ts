@@ -33,5 +33,17 @@ export const useRecipeStore = defineStore("recipes", () => {
 		return recipe;
 	}
 
-	return { recipes, fetchRecipes, getRecipeById, fetchRecipeById };
+	function getRecipesByCollection(collectionId: number) {
+		return recipes.value.filter((r) =>
+			r.collections.some((c) => c.id === collectionId),
+		);
+	}
+
+	return {
+		recipes,
+		fetchRecipes,
+		getRecipeById,
+		fetchRecipeById,
+		getRecipesByCollection,
+	};
 });
