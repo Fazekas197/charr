@@ -69,7 +69,7 @@
 			>
 				<p>{{ ingredient.name }}</p>
 				<div class="flex items-center gap-x-2">
-					<p>{{ ingredient.qty }}{{ ingredient.qty_measure }}</p>
+					<p>{{ ingredient.qty }}{{ ingredient.qty_measurement }}</p>
 					<UIcon
 						v-if="ingredient.recipe_id"
 						name="charm:link-external"
