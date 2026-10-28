@@ -8,7 +8,7 @@
 				/>
 			</NuxtLink>
 			<h1 class="font-sencodary text-4xl">
-				{{ recipe.title }}
+				{{ recipe?.name }}
 			</h1>
 		</header>
 
@@ -17,13 +17,14 @@
 				<div class="space-y-3">
 					<h3 class="text-lg text-white/50">Instructions</h3>
 					<div
-						v-for="ingredient in recipe.ingredients"
+						v-for="ingredient in recipe?.ingredients"
 						class="flex justify-between ml-6 border-b-2 border-white/50 space-y-2"
 					>
 						<p>{{ ingredient.name }}</p>
 						<div class="flex items-center gap-x-2">
 							<p>
-								{{ ingredient.qty }}{{ ingredient.qty_measure }}
+								{{ ingredient.qty
+								}}{{ ingredient.qty_measurement }}
 							</p>
 							<UIcon
 								v-if="ingredient.recipe_id"
@@ -44,11 +45,11 @@
 					<div class="space-y-1">
 						<p class="text-white/50">
 							step
-							{{ recipe.steps[currentStepIndex]?.step_nr }} of
-							{{ recipe.steps.length }}
+							{{ recipe?.steps[currentStepIndex]?.step_nr }} of
+							{{ recipe?.steps.length }}
 						</p>
 						<p class="text-lg">
-							{{ recipe.steps[currentStepIndex]?.text }}
+							{{ recipe?.steps[currentStepIndex]?.text }}
 						</p>
 					</div>
 
@@ -72,7 +73,8 @@
 							<UButton
 								label="Next"
 								@click="
-									currentStepIndex != recipe.steps.length - 1
+									currentStepIndex !=
+									(recipe?.steps?.length ?? 0) - 1
 										? currentStepIndex++
 										: ''
 								"
@@ -91,6 +93,13 @@
 
 <script lang="ts" setup>
 	definePageMeta({ layout: false });
+	const route = useRoute();
+	const id = Number(route.params.id);
+
+	const recipeStore = useRecipeStore();
+	await callOnce(`recipe-${id}`, () => recipeStore.fetchRecipeById(id));
+
+	const recipe = computed(() => recipeStore.getRecipeById(id));
 
 	const items = [
 		{
@@ -108,35 +117,4 @@
 	];
 
 	const currentStepIndex = ref(0);
-	const recipe = {
-		title: "Beef Stew",
-		steps: [
-			{
-				step_nr: 1,
-				text: "Gateste vita pana prinde crusta. Intre timp taie legumele in bucati mari",
-			},
-			{
-				step_nr: 2,
-				text: "Gateste vita pana prinde crusta. Intre timp taie legumeleucati mari",
-			},
-			{
-				step_nr: 3,
-				text: "Gateste vita pana prinde crump taie legumele in bucati mari",
-			},
-			{
-				step_nr: 4,
-				text: "Gacrusta. Intre timp taie legumele in bucati mari",
-			},
-		],
-		ingredients: [
-			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
-			{ name: "rasol de vita", qty: 200, qty_measure: "g" },
-			{
-				name: "rasol de vita",
-				qty: 200,
-				qty_measure: "g",
-				recipe_id: "1",
-			},
-		],
-	};
 </script>
