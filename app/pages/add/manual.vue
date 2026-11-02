@@ -95,16 +95,16 @@
 	</NuxtLayout>
 </template>
 
-<script setup>
+<script setup lang="ts">
 	definePageMeta({ layout: false });
 	const recipeStore = useRecipeStore();
 	await callOnce(async () => {
 		await recipeStore.fetchRecipes();
 	});
 
-	const photoFile = ref(null);
+	const photoFile = ref<File | null>(null);
 
-	function onPhotoChange(event) {
+	function onPhotoChange(event: any) {
 		photoFile.value = event.target.files?.[0] ?? null;
 	}
 </script>
