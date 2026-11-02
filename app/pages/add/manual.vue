@@ -66,7 +66,7 @@
 					class="mt-2"
 					size="xl"
 					:items="availableLinkedRecipes"
-					v-model="linkedRecipePick"
+					v-model.nullable="linkedRecipePick"
 					value-key="id"
 				/>
 			</UFormField>
@@ -142,7 +142,7 @@
 		photoFile.value = event.target.files?.[0] ?? null;
 	}
 
-	const linkedRecipePick = ref("");
+	const linkedRecipePick = ref(null);
 
 	watch(linkedRecipePick, (newLinked) => {
 		if (!newLinked) return;
@@ -155,7 +155,7 @@
 			qty_measurement: undefined,
 		});
 
-		linkedRecipePick.value = "";
+		linkedRecipePick.value = null;
 	});
 
 	const availableLinkedRecipes = computed(() => {
