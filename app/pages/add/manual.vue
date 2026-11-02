@@ -2,7 +2,7 @@
 	<NuxtLayout name="add-recipe">
 		<template #header>New recipe</template>
 
-		<UForm id="form" class="space-y-4">
+		<UForm id="form" class="space-y-4" @submit="onSubmit">
 			<label
 				for="photo-upload"
 				class="flex flex-col items-center justify-center w-full h-40 rounded-xl border-2 border-dashed border-white"
@@ -20,7 +20,11 @@
 			/>
 
 			<UFormField label="Title">
-				<UInput placeholder="ex: beef stew" size="xl" />
+				<UInput
+					placeholder="ex: beef stew"
+					size="xl"
+					v-model="state.title"
+				/>
 			</UFormField>
 
 			<UFormField label="Ingredients">
@@ -28,12 +32,42 @@
 					:placeholder="`200g flour\n2 tbsp oil`"
 					size="xl"
 					:rows="4"
+					v-model="state.ingredients"
 				/>
+
+				<div class="mt-2 space-y-2">
+					<div
+						v-for="(linkedRecipe, index) in state.linkedRecipes"
+						class="flex items-center gap-2"
+					>
+						<span class="w-1/3 whitespace-nowrap truncate mr-4">{{
+							linkedRecipe.name
+						}}</span>
+						<UInput
+							class="flex-1"
+							placeholder="qty"
+							v-model="linkedRecipe.qty"
+						/>
+						<UInput
+							class="flex-1"
+							placeholder="g"
+							v-model="linkedRecipe.qty_measurement"
+						/>
+						<UIcon
+							name="material-symbols:delete-outline-rounded"
+							@click="state.linkedRecipes.splice(index, 1)"
+							class="size-7 cursor-pointer"
+						/>
+					</div>
+				</div>
+
 				<USelect
 					placeholder="Link existing recipe"
 					class="mt-2"
 					size="xl"
-					:items="recipeStore.recipes.map((r) => r.name)"
+					:items="availableLinkedRecipes"
+					v-model="linkedRecipePick"
+					value-key="id"
 				/>
 			</UFormField>
 
@@ -106,5 +140,56 @@
 
 	function onPhotoChange(event: any) {
 		photoFile.value = event.target.files?.[0] ?? null;
+	}
+
+	const linkedRecipePick = ref("");
+
+	watch(linkedRecipePick, (newLinked) => {
+		if (!newLinked) return;
+		if (!recipeStore.getRecipeById(newLinked)) return;
+
+		state.value.linkedRecipes.push({
+			id: newLinked,
+			name: recipeStore.getRecipeById(newLinked)?.name ?? "",
+			qty: null,
+			qty_measurement: undefined,
+		});
+
+		linkedRecipePick.value = "";
+	});
+
+	const availableLinkedRecipes = computed(() => {
+		return recipeStore.recipes
+			.filter(
+				(recipe) =>
+					!state.value.linkedRecipes.some(
+						(linked) => linked.id === recipe.id,
+					),
+			)
+			.map((recipe) => ({
+				id: recipe.id,
+				label: recipe.name,
+			}));
+	});
+
+	type State = {
+		title: string;
+		ingredients: string;
+		linkedRecipes: {
+			id: number;
+			name: string;
+			qty: number | null;
+			qty_measurement: string | undefined;
+		}[];
+	};
+
+	const state = ref<State>({
+		title: "",
+		ingredients: "",
+		linkedRecipes: [],
+	});
+
+	function onSubmit() {
+		console.log(state.value);
 	}
 </script>
