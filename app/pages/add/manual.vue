@@ -2,7 +2,7 @@
 	<NuxtLayout name="add-recipe">
 		<template #header>New recipe</template>
 
-		<UForm class="space-y-4">
+		<UForm id="form" class="space-y-4">
 			<label
 				for="photo-upload"
 				class="flex flex-col items-center justify-center w-full h-40 rounded-xl border-2 border-dashed border-white"
