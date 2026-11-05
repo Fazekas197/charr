@@ -111,20 +111,45 @@
 			</UFormField>
 
 			<UFormField label="Servings">
-				<UInput placeholder="Add the number of servings" size="xl" />
+				<UInput
+					placeholder="Add the number of servings"
+					size="xl"
+					v-model.number="state.servings"
+					min="1"
+				/>
 			</UFormField>
 
 			<UFormField label="Prep time">
 				<div class="flex gap-x-2">
-					<UInput placeholder="hours" size="xl" />
-					<UInput placeholder="minutes" size="xl" />
+					<UInput
+						placeholder="hours"
+						size="xl"
+						v-model.number="state.prepTimeH"
+						min="0"
+					/>
+					<UInput
+						placeholder="minutes"
+						size="xl"
+						v-model.number="state.prepTimeMin"
+						min="0"
+					/>
 				</div>
 			</UFormField>
 
 			<UFormField label="Cook time">
 				<div class="flex gap-x-2">
-					<UInput placeholder="hours" size="xl" />
-					<UInput placeholder="minutes" size="xl" />
+					<UInput
+						placeholder="hours"
+						size="xl"
+						v-model.number="state.cookTimeH"
+						min="0"
+					/>
+					<UInput
+						placeholder="minutes"
+						size="xl"
+						v-model.number="state.cookTimeMin"
+						min="0"
+					/>
 				</div>
 			</UFormField>
 
@@ -241,6 +266,11 @@
 			id: number;
 			name: string;
 		}[];
+		servings: number | null;
+		prepTimeMin: number | null;
+		prepTimeH: number | null;
+		cookTimeMin: number | null;
+		cookTimeH: number | null;
 	};
 
 	const state = ref<State>({
@@ -249,6 +279,11 @@
 		linkedRecipes: [],
 		instructions: "",
 		serveWith: [],
+		servings: 1,
+		prepTimeMin: null,
+		prepTimeH: null,
+		cookTimeMin: null,
+		cookTimeH: null,
 	});
 
 	function onSubmit() {
