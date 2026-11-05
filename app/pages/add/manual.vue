@@ -46,7 +46,7 @@
 						<UInput
 							class="flex-1"
 							placeholder="qty"
-							v-model="linkedRecipe.qty"
+							v-model.number="linkedRecipe.qty"
 						/>
 						<UInput
 							class="flex-1"
@@ -142,7 +142,7 @@
 		photoFile.value = event.target.files?.[0] ?? null;
 	}
 
-	const linkedRecipePick = ref(null);
+	const linkedRecipePick = ref<number | null>(null);
 
 	watch(linkedRecipePick, (newLinked) => {
 		if (!newLinked) return;
