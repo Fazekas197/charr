@@ -38,6 +38,7 @@
 				<div class="mt-2 space-y-2">
 					<div
 						v-for="(linkedRecipe, index) in state.linkedRecipes"
+						:key="linkedRecipe.id"
 						class="flex items-center gap-2"
 					>
 						<span class="w-1/3 whitespace-nowrap truncate mr-4">{{
