@@ -77,11 +77,37 @@
 					:placeholder="`1. Cut all the vegies`"
 					size="xl"
 					:rows="4"
+					v-model="state.instructions"
 				/>
 			</UFormField>
 
 			<UFormField label="Serve with">
-				<USelect placeholder="Link existing recipe" size="xl" />
+				<div class="mt-2 space-y-2">
+					<div
+						v-for="(serveWith, index) in state.serveWith"
+						:key="serveWith.id"
+						class="flex items-center gap-2 justify-between"
+					>
+						<span
+							class="w-1/3 whitespace-nowrap truncate mr-4 test-base"
+							>{{ serveWith.name }}</span
+						>
+						<UIcon
+							name="material-symbols:delete-outline-rounded"
+							@click="state.serveWith.splice(index, 1)"
+							class="size-7 cursor-pointer"
+						/>
+					</div>
+				</div>
+
+				<USelect
+					class="mt-2"
+					placeholder="Link existing recipe"
+					size="xl"
+					:items="availableServeWith"
+					v-model.nullable="serveWithPick"
+					value-key="id"
+				/>
 			</UFormField>
 
 			<UFormField label="Servings">
@@ -173,6 +199,34 @@
 			}));
 	});
 
+	const serveWithPick = ref<number | null>(null);
+
+	watch(serveWithPick, (newServeWith) => {
+		if (!newServeWith) return;
+		if (!recipeStore.getRecipeById(newServeWith)) return;
+
+		state.value.serveWith.push({
+			id: newServeWith,
+			name: recipeStore.getRecipeById(newServeWith)?.name ?? "",
+		});
+
+		serveWithPick.value = null;
+	});
+
+	const availableServeWith = computed(() => {
+		return recipeStore.recipes
+			.filter(
+				(recipe) =>
+					!state.value.serveWith.some(
+						(linked) => linked.id === recipe.id,
+					),
+			)
+			.map((recipe) => ({
+				id: recipe.id,
+				label: recipe.name,
+			}));
+	});
+
 	type State = {
 		title: string;
 		ingredients: string;
@@ -182,12 +236,19 @@
 			qty: number | null;
 			qty_measurement: string | undefined;
 		}[];
+		instructions: string;
+		serveWith: {
+			id: number;
+			name: string;
+		}[];
 	};
 
 	const state = ref<State>({
 		title: "",
 		ingredients: "",
 		linkedRecipes: [],
+		instructions: "",
+		serveWith: [],
 	});
 
 	function onSubmit() {
