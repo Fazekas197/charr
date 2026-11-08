@@ -155,13 +155,16 @@
 
 			<UFormField label="Add to collection">
 				<div class="flex flex-wrap gap-2 mt-2">
-					<Label text="Beef" is-active="true" />
-					<Label text="Dutch oven" />
-					<Label text="Beef" is-active="true" />
-					<Label text="Dutch oven" />
 					<Label
-						text="New collection"
-						icon="akar-icons:circle-plus"
+						v-for="collection in collectionStore.collections"
+						:text="collection.name"
+						:key="collection.id"
+						:is-active="
+							state.collections.fromExisting.includes(
+								collection.id,
+							)
+						"
+						@click="toggleCollection(collection.id)"
 					/>
 				</div>
 			</UFormField>
@@ -184,8 +187,12 @@
 <script setup lang="ts">
 	definePageMeta({ layout: false });
 	const recipeStore = useRecipeStore();
+	const collectionStore = useCollectionStore();
 	await callOnce(async () => {
-		await recipeStore.fetchRecipes();
+		await Promise.all([
+			recipeStore.fetchRecipes(),
+			collectionStore.fetchCollections(),
+		]);
 	});
 
 	const photoFile = ref<File | null>(null);
@@ -252,6 +259,13 @@
 			}));
 	});
 
+	function toggleCollection(id: number) {
+		state.value.collections.fromExisting =
+			state.value.collections.fromExisting.includes(id)
+				? state.value.collections.fromExisting.filter((c) => c !== id)
+				: [...state.value.collections.fromExisting, id];
+	}
+
 	type State = {
 		title: string;
 		ingredients: string;
@@ -271,6 +285,10 @@
 		prepTimeH: number | null;
 		cookTimeMin: number | null;
 		cookTimeH: number | null;
+		collections: {
+			fromExisting: number[];
+			fromAdded: string[];
+		};
 	};
 
 	const state = ref<State>({
@@ -284,6 +302,7 @@
 		prepTimeH: null,
 		cookTimeMin: null,
 		cookTimeH: null,
+		collections: { fromExisting: [], fromAdded: [] },
 	});
 
 	function onSubmit() {
