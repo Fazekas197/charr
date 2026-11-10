@@ -171,9 +171,14 @@
 
 			<UFormField label="Tags">
 				<UInput placeholder="ex: quick, batch, dutch oven" size="xl" />
-				<div class="flex gap-x-2 mt-2">
-					<Label text="Beef" />
-					<Label text="Dutch oven" />
+				<div class="flex gap-2 mt-2 flex-wrap">
+					<Label
+						v-for="tag in tagsStore.tags"
+						:text="tag.name"
+						:key="tag.id"
+						:is-active="state.tags.fromExisting.includes(tag.id)"
+						@click="toggleTags(tag.id)"
+					/>
 				</div>
 			</UFormField>
 
@@ -188,10 +193,12 @@
 	definePageMeta({ layout: false });
 	const recipeStore = useRecipeStore();
 	const collectionStore = useCollectionStore();
+	const tagsStore = useTagStore();
 	await callOnce(async () => {
 		await Promise.all([
 			recipeStore.fetchRecipes(),
 			collectionStore.fetchCollections(),
+			tagsStore.fetchTags(),
 		]);
 	});
 
@@ -266,6 +273,14 @@
 				: [...state.value.collections.fromExisting, id];
 	}
 
+	function toggleTags(id: number) {
+		state.value.tags.fromExisting = state.value.tags.fromExisting.includes(
+			id,
+		)
+			? state.value.tags.fromExisting.filter((c) => c !== id)
+			: [...state.value.tags.fromExisting, id];
+	}
+
 	type State = {
 		title: string;
 		ingredients: string;
@@ -289,6 +304,10 @@
 			fromExisting: number[];
 			fromAdded: string[];
 		};
+		tags: {
+			fromExisting: number[];
+			fromAdded: string[];
+		};
 	};
 
 	const state = ref<State>({
@@ -303,6 +322,7 @@
 		cookTimeMin: null,
 		cookTimeH: null,
 		collections: { fromExisting: [], fromAdded: [] },
+		tags: { fromExisting: [], fromAdded: [] },
 	});
 
 	function onSubmit() {
