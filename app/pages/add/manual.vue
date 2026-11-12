@@ -166,6 +166,40 @@
 						"
 						@click="toggleCollection(collection.id)"
 					/>
+					<Label
+						v-for="collection in state.collections.fromAdded"
+						:text="collection"
+						:key="collection"
+						:is-active="true"
+						@click="
+							state.collections.fromAdded =
+								state.collections.fromAdded.filter(
+									(coll) => coll !== collection,
+								)
+						"
+					/>
+					<UModal v-model:open="open" title="Add a new collection">
+						<Label
+							text="Add Collection"
+							icon="material-symbols:add-circle-outline-rounded"
+						/>
+
+						<template #body>
+							<div>
+								<UForm
+									@submit="addCollection()"
+									class="space-y-3"
+								>
+									<UInput
+										placeholder="Add collection"
+										size="xl"
+										v-model="newCollection"
+									/>
+									<UButton label="Submit" type="submit" />
+								</UForm>
+							</div>
+						</template>
+					</UModal>
 				</div>
 			</UFormField>
 
@@ -279,6 +313,37 @@
 		)
 			? state.value.tags.fromExisting.filter((c) => c !== id)
 			: [...state.value.tags.fromExisting, id];
+	}
+
+	const open = ref<boolean>(false);
+	const newCollection = ref<string>("");
+
+	function addCollection() {
+		const trimmedCollection = newCollection.value.trim();
+		if (trimmedCollection == "") return;
+
+		const existingId = collectionStore.collections.find(
+			(collection) =>
+				collection.name.toLowerCase() ===
+				trimmedCollection.toLowerCase(),
+		)?.id;
+		if (
+			existingId &&
+			!state.value.collections.fromExisting.includes(existingId)
+		) {
+			state.value.collections.fromExisting.push(existingId);
+		}
+
+		const alreadyExists = state.value.collections.fromAdded.some(
+			(collection) =>
+				collection.toLowerCase() === trimmedCollection.toLowerCase(),
+		);
+		if (!existingId && !alreadyExists) {
+			state.value.collections.fromAdded.push(trimmedCollection);
+		}
+
+		open.value = false;
+		newCollection.value = "";
 	}
 
 	type State = {
