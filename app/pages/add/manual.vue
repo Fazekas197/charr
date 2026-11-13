@@ -241,7 +241,11 @@
 			</UFormField>
 
 			<UFormField label="Source">
-				<UInput placeholder="Add a source link" size="xl" />
+				<UInput
+					placeholder="Add a source link"
+					size="xl"
+					v-model="state.source"
+				/>
 			</UFormField>
 		</UForm>
 	</NuxtLayout>
@@ -431,6 +435,7 @@
 			fromExisting: number[];
 			fromAdded: string[];
 		};
+		source: string;
 	};
 
 	const state = ref<State>({
@@ -446,6 +451,7 @@
 		cookTimeH: null,
 		collections: { fromExisting: [], fromAdded: [] },
 		tags: { fromExisting: [], fromAdded: [] },
+		source: "",
 	});
 
 	function onSubmit() {
