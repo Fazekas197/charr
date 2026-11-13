@@ -204,7 +204,20 @@
 			</UFormField>
 
 			<UFormField label="Tags">
-				<UInput placeholder="ex: quick, batch, dutch oven" size="xl" />
+				<div class="flex gap-x-3">
+					<UInput
+						placeholder="ex: quick, batch, dutch oven"
+						size="xl"
+						v-model="newTags"
+						@keydown.enter.prevent="addTag()"
+					/>
+					<UButton
+						icon="material-symbols:add-circle-outline-rounded"
+						variant="outline"
+						class="flex-2 px-4 rounded-xl border"
+						@click="addTag()"
+					/>
+				</div>
 				<div class="flex gap-2 mt-2 flex-wrap">
 					<Label
 						v-for="tag in tagsStore.tags"
@@ -212,6 +225,17 @@
 						:key="tag.id"
 						:is-active="state.tags.fromExisting.includes(tag.id)"
 						@click="toggleTags(tag.id)"
+					/>
+					<Label
+						v-for="tag in state.tags.fromAdded"
+						:text="tag"
+						:key="tag"
+						:is-active="true"
+						@click="
+							state.tags.fromAdded = state.tags.fromAdded.filter(
+								(t) => t !== tag,
+							)
+						"
 					/>
 				</div>
 			</UFormField>
@@ -344,6 +368,40 @@
 
 		open.value = false;
 		newCollection.value = "";
+	}
+
+	const newTags = ref<string>("");
+
+	function addTag() {
+		const allTags = newTags.value
+			.split(",")
+			.map((tag) => tag.trim())
+			.filter(Boolean);
+
+		if (allTags.length === 0) return;
+
+		for (const tagName of allTags) {
+			const existingId = tagsStore.tags.find(
+				(tag) => tag.name.toLowerCase() === tagName.toLowerCase(),
+			)?.id;
+
+			if (
+				existingId !== undefined &&
+				!state.value.tags.fromExisting.includes(existingId)
+			) {
+				state.value.tags.fromExisting.push(existingId);
+			}
+
+			const alreadyExists = state.value.tags.fromAdded.some(
+				(tag) => tag.toLowerCase() === tagName.toLowerCase(),
+			);
+
+			if (existingId === undefined && !alreadyExists) {
+				state.value.tags.fromAdded.push(tagName);
+			}
+		}
+
+		newTags.value = "";
 	}
 
 	type State = {
