@@ -455,6 +455,35 @@
 	});
 
 	function onSubmit() {
-		console.log(state.value);
+		state.value.linkedRecipes.forEach((r) => {
+			r.qty = r.qty || null;
+			r.qty_measurement = r.qty_measurement?.trim() || undefined;
+		});
+
+		const serveWith = state.value.serveWith.map((s) => s.id) ?? [];
+
+		if (!state.value.servings) {
+			state.value.servings = 1;
+		}
+
+		const prepTimeInSec =
+			(state.value.prepTimeH || 0) * 3600 +
+			(state.value.prepTimeMin || 0) * 60;
+		const cookTimeInSec =
+			(state.value.cookTimeH || 0) * 3600 +
+			(state.value.cookTimeMin || 0) * 60;
+
+		const { prepTimeH, prepTimeMin, cookTimeH, cookTimeMin, ...rest } =
+			state.value;
+
+		const finalObject = {
+			...rest,
+			serveWith,
+			prepTimeInSec,
+			cookTimeInSec,
+			photo: photoFile.value,
+		};
+
+		console.log(finalObject);
 	}
 </script>
