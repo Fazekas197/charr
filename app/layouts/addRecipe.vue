@@ -13,7 +13,6 @@
 		</header>
 		<main class="space-y-4">
 			<slot></slot>
-			<UButton label="Import Recipe" type="submit" form="form" />
 		</main>
 	</div>
 </template>

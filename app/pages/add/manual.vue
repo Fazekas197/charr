@@ -247,6 +247,12 @@
 					v-model="state.source"
 				/>
 			</UFormField>
+			<UButton
+				label="Import Recipe"
+				type="submit"
+				form="form"
+				:loading="submitting"
+			/>
 		</UForm>
 	</NuxtLayout>
 </template>
