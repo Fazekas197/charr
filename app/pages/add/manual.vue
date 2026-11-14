@@ -254,6 +254,7 @@
 <script setup lang="ts">
 	definePageMeta({ layout: false });
 	const recipeStore = useRecipeStore();
+	const supabase = useSupabaseClient();
 	const collectionStore = useCollectionStore();
 	const tagsStore = useTagStore();
 	await callOnce(async () => {
@@ -454,36 +455,93 @@
 		source: "",
 	});
 
-	function onSubmit() {
-		state.value.linkedRecipes.forEach((r) => {
-			r.qty = r.qty || null;
-			r.qty_measurement = r.qty_measurement?.trim() || undefined;
-		});
+	type ParsedRecipe = {
+		ingredients: {
+			name: string;
+			qty: number | null;
+			qty_measurement: string | null;
+		}[];
+		steps: { step_nr: number; step_text: string }[];
+	};
 
-		const serveWith = state.value.serveWith.map((s) => s.id) ?? [];
+	const submitting = ref(false);
+	const toast = useToast();
 
-		if (!state.value.servings) {
-			state.value.servings = 1;
+	async function parseText(): Promise<ParsedRecipe> {
+		const { data, error } = await supabase.functions.invoke(
+			"recipe-parser",
+			{
+				body: {
+					ingredients: state.value.ingredients,
+					instructions: state.value.instructions,
+				},
+			},
+		);
+
+		if (error || !data) throw error ?? new Error("Empty response");
+		return data as ParsedRecipe;
+	}
+
+	async function onSubmit() {
+		if (submitting.value) return;
+		submitting.value = true;
+
+		try {
+			state.value.linkedRecipes.forEach((r) => {
+				r.qty = r.qty || null;
+				r.qty_measurement = r.qty_measurement?.trim() || undefined;
+			});
+
+			const serveWith = state.value.serveWith.map((s) => s.id) ?? [];
+
+			if (!state.value.servings) {
+				state.value.servings = 1;
+			}
+
+			const prepTimeInSec =
+				(state.value.prepTimeH || 0) * 3600 +
+				(state.value.prepTimeMin || 0) * 60;
+			const cookTimeInSec =
+				(state.value.cookTimeH || 0) * 3600 +
+				(state.value.cookTimeMin || 0) * 60;
+
+			const hasText =
+				state.value.ingredients.trim() ||
+				state.value.instructions.trim();
+			const parsed: ParsedRecipe = hasText
+				? await parseText()
+				: { ingredients: [], steps: [] };
+
+			const {
+				prepTimeH,
+				prepTimeMin,
+				cookTimeH,
+				cookTimeMin,
+				instructions,
+				ingredients,
+				...rest
+			} = state.value;
+
+			const finalObject = {
+				...rest,
+				serveWith,
+				prepTimeInSec,
+				cookTimeInSec,
+				photo: photoFile.value,
+				ingredients: parsed.ingredients,
+				instructions: parsed.steps,
+			};
+
+			console.log(finalObject);
+		} catch (e) {
+			console.error(e);
+			toast.add({
+				title: "Couldn't parse the recipe",
+				description: "Please try again.",
+				color: "error",
+			});
+		} finally {
+			submitting.value = false;
 		}
-
-		const prepTimeInSec =
-			(state.value.prepTimeH || 0) * 3600 +
-			(state.value.prepTimeMin || 0) * 60;
-		const cookTimeInSec =
-			(state.value.cookTimeH || 0) * 3600 +
-			(state.value.cookTimeMin || 0) * 60;
-
-		const { prepTimeH, prepTimeMin, cookTimeH, cookTimeMin, ...rest } =
-			state.value;
-
-		const finalObject = {
-			...rest,
-			serveWith,
-			prepTimeInSec,
-			cookTimeInSec,
-			photo: photoFile.value,
-		};
-
-		console.log(finalObject);
 	}
 </script>
