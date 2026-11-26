@@ -19,3 +19,33 @@ export type RecipeDetail = {
 	steps: { step_nr: number; text: string }[];
 	serve_with: { id: number; name: string }[];
 };
+
+export type CreateRecipeInput = {
+	title: string;
+	servings: number;
+	prepTimeInSec: number;
+	cookTimeInSec: number;
+	source: string;
+	photo: File | null;
+	ingredients: {
+		name: string;
+		qty: number | null;
+		qty_measurement: string | null;
+	}[];
+	instructions: { step_nr: number; step_text: string }[];
+	linkedRecipes: {
+		id: number;
+		name: string;
+		qty: number | null;
+		qty_measurement: string | undefined;
+	}[];
+	serveWith: number[];
+	collections: {
+		fromExisting: number[];
+		fromAdded: number[];
+	};
+	tags: {
+		fromExisting: number[];
+		fromAdded: number[];
+	};
+};
