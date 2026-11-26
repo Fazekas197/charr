@@ -427,12 +427,19 @@ export type Database = {
     Functions: {
       fn_add_recipe: {
         Args: {
+          p_collections?: Json
           p_cook_time_in_sec: number
+          p_img_path?: string
+          p_ingredients?: Json
           p_initial_servings: number
+          p_instructions?: Json
+          p_linked_recipes?: Json
           p_name: string
           p_prep_time_in_sec: number
           p_profile_id: string
+          p_serve_with?: number[]
           p_source: string
+          p_tags?: Json
         }
         Returns: number
       }
