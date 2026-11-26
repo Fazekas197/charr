@@ -500,9 +500,8 @@
 
 			const serveWith = state.value.serveWith.map((s) => s.id) ?? [];
 
-			if (!state.value.servings) {
-				state.value.servings = 1;
-			}
+			const servings = state.value.servings || 1;
+			state.value.servings = servings;
 
 			const prepTimeInSec =
 				(state.value.prepTimeH || 0) * 3600 +
@@ -528,8 +527,9 @@
 				...rest
 			} = state.value;
 
-			const finalObject = {
+			const finalObject: CreateRecipeInput = {
 				...rest,
+				servings,
 				serveWith,
 				prepTimeInSec,
 				cookTimeInSec,
@@ -538,7 +538,7 @@
 				instructions: parsed.steps,
 			};
 
-			console.log(finalObject);
+			const created = await recipeStore.addRecipe(finalObject);
 		} catch (e) {
 			console.error(e);
 			toast.add({

@@ -42,10 +42,10 @@ export type CreateRecipeInput = {
 	serveWith: number[];
 	collections: {
 		fromExisting: number[];
-		fromAdded: number[];
+		fromAdded: string[];
 	};
 	tags: {
 		fromExisting: number[];
-		fromAdded: number[];
+		fromAdded: string[];
 	};
 };
