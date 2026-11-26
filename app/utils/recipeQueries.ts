@@ -70,8 +70,8 @@ export const addRecipeQuery = (
 	supabase.rpc("fn_add_recipe", {
 		p_name: recipe.title,
 		p_source: recipe.source,
-		p_cook_time_in_sec: recipe.cookTimeInSec,
-		p_prep_time_in_sec: recipe.prepTimeInSec,
+		p_cook_time_in_sec: recipe.cookTimeInSec as number,
+		p_prep_time_in_sec: recipe.prepTimeInSec as number,
 		p_initial_servings: recipe.servings,
 		p_profile_id: profileId,
 		p_img_path: imgPath,

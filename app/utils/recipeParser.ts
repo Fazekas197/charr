@@ -1,0 +1,24 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "~~/shared/types/database.types";
+
+export type ParsedRecipe = {
+	ingredients: {
+		name: string;
+		qty: number | null;
+		qty_measurement: string | null;
+	}[];
+	steps: { step_nr: number; step_text: string }[];
+};
+
+export async function parseRecipeText(
+	supabase: SupabaseClient<Database>,
+	ingredients: string,
+	instructions: string,
+): Promise<ParsedRecipe> {
+	const { data, error } = await supabase.functions.invoke("recipe-parser", {
+		body: { ingredients, instructions },
+	});
+
+	if (error || !data) throw error ?? new Error("Empty response");
+	return data as ParsedRecipe;
+}

@@ -23,8 +23,8 @@ export type RecipeDetail = {
 export type CreateRecipeInput = {
 	title: string;
 	servings: number;
-	prepTimeInSec: number;
-	cookTimeInSec: number;
+	prepTimeInSec: number | null;
+	cookTimeInSec: number | null;
 	source: string;
 	photo: File | null;
 	ingredients: {
