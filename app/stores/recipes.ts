@@ -1,9 +1,9 @@
 import { useProfileId } from "~/composables/useProfileId";
 import { recipesQuery, addRecipeQuery } from "~/utils/recipeQueries";
+import { deleteRecipePhoto, uploadRecipePhoto } from "~/utils/recipeStorage";
 import type { Database } from "~~/shared/types/database.types";
 import type { CreateRecipeInput } from "#imports";
-import { useCollectionStore } from "#imports";
-import { useTagStore } from "#imports";
+import { useCollectionStore, useTagStore } from "#imports";
 
 export const useRecipeStore = defineStore("recipes", () => {
 	const supabase = useSupabaseClient<Database>();
@@ -46,12 +46,27 @@ export const useRecipeStore = defineStore("recipes", () => {
 	}
 
 	async function addRecipe(input: CreateRecipeInput) {
-		const { data: recipeId, error } = await addRecipeQuery(
-			supabase,
-			useProfileId(),
-			input,
-		);
-		if (error) throw error;
+		const profileId = useProfileId();
+		const imgPath = input.photo
+			? await uploadRecipePhoto(supabase, profileId, input.photo)
+			: undefined;
+
+		let recipeId: number;
+		try {
+			const { data, error } = await addRecipeQuery(
+				supabase,
+				profileId,
+				input,
+				imgPath,
+			);
+			if (error) throw error;
+			recipeId = data;
+		} catch (err) {
+			if (imgPath) {
+				await deleteRecipePhoto(supabase, imgPath).catch(console.error);
+			}
+			throw err;
+		}
 
 		await Promise.all([
 			fetchRecipes(),

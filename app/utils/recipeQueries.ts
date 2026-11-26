@@ -65,6 +65,7 @@ export const addRecipeQuery = (
 	supabase: SupabaseClient<Database>,
 	profileId: string,
 	recipe: CreateRecipeInput,
+	imgPath?: string,
 ) =>
 	supabase.rpc("fn_add_recipe", {
 		p_name: recipe.title,
@@ -73,10 +74,13 @@ export const addRecipeQuery = (
 		p_prep_time_in_sec: recipe.prepTimeInSec,
 		p_initial_servings: recipe.servings,
 		p_profile_id: profileId,
-		p_img_path: undefined,
+		p_img_path: imgPath,
 		p_ingredients: recipe.ingredients,
 		p_instructions: recipe.instructions,
-		p_linked_recipes: recipe.linkedRecipes,
+		p_linked_recipes: recipe.linkedRecipes.map((r) => ({
+			...r,
+			qty_measurement: r.qty_measurement ?? null,
+		})),
 		p_serve_with: recipe.serveWith,
 		p_collections: recipe.collections,
 		p_tags: recipe.tags,
