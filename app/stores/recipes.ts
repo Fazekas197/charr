@@ -2,11 +2,16 @@ import { useProfileId } from "~/composables/useProfileId";
 import { recipesQuery, addRecipeQuery } from "~/utils/recipeQueries";
 import type { Database } from "~~/shared/types/database.types";
 import type { CreateRecipeInput } from "#imports";
+import { useCollectionStore } from "#imports";
+import { useTagStore } from "#imports";
 
 export const useRecipeStore = defineStore("recipes", () => {
 	const supabase = useSupabaseClient<Database>();
 
 	const recipes = ref<RecipeDetail[]>([]);
+
+	const collectionStore = useCollectionStore();
+	const tagStore = useTagStore();
 
 	async function fetchRecipes() {
 		const { data, error } = await recipesQuery(supabase, useProfileId());
@@ -48,7 +53,11 @@ export const useRecipeStore = defineStore("recipes", () => {
 		);
 		if (error) throw error;
 
-		await fetchRecipes();
+		await Promise.all([
+			fetchRecipes(),
+			collectionStore.fetchCollections(),
+			tagStore.fetchTags(),
+		]);
 		return recipeId;
 	}
 

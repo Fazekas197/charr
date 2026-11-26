@@ -73,4 +73,11 @@ export const addRecipeQuery = (
 		p_prep_time_in_sec: recipe.prepTimeInSec,
 		p_initial_servings: recipe.servings,
 		p_profile_id: profileId,
+		p_img_path: undefined,
+		p_ingredients: recipe.ingredients,
+		p_instructions: recipe.instructions,
+		p_linked_recipes: recipe.linkedRecipes,
+		p_serve_with: recipe.serveWith,
+		p_collections: recipe.collections,
+		p_tags: recipe.tags,
 	});
