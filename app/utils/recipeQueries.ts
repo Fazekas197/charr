@@ -46,7 +46,7 @@ export function toRecipeDetail(r: RecipeRow): RecipeDetail {
 		),
 		ingredients: r.recipe_ingredients.map((ing) => ({
 			name: ing.linked?.name ?? ing.name ?? "",
-			qty: ing.qty ?? 0,
+			qty: ing.qty,
 			qty_measurement: ing.qty_measurement ?? "",
 			recipe_id: ing.linked?.id,
 		})),

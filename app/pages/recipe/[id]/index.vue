@@ -88,7 +88,7 @@
 			<h3 class="text-lg text-white/50">Instructions</h3>
 			<div
 				v-for="step in recipe?.steps"
-				class="flex justify-between border-b-2 border-white/50 space-y-2 gap-x-3 pb-1"
+				class="flex items-baseline border-b-2 border-white/50 space-y-2 gap-x-3 pb-1"
 			>
 				<p class="font-sencodary text-xl text-primary">
 					{{ step.step_nr }}
@@ -99,7 +99,7 @@
 		<!-- Serve with -->
 		<div class="space-y-3" v-if="recipe?.serve_with?.length">
 			<h3 class="text-lg text-white/50">Serve with</h3>
-			<div>
+			<div class="flex gap-x-2 flex-wrap">
 				<Label
 					v-for="serve in recipe?.serve_with"
 					:text="serve.name"
