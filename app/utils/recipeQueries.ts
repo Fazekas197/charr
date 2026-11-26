@@ -1,5 +1,6 @@
 import type { QueryData, SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "~~/shared/types/database.types";
+import type { CreateRecipeInput } from "#imports";
 
 export const recipesQuery = (
 	supabase: SupabaseClient<Database>,
@@ -60,3 +61,16 @@ export function toRecipeDetail(r: RecipeRow): RecipeDetail {
 		),
 	};
 }
+export const addRecipeQuery = (
+	supabase: SupabaseClient<Database>,
+	profileId: string,
+	recipe: CreateRecipeInput,
+) =>
+	supabase.rpc("fn_add_recipe", {
+		p_name: recipe.title,
+		p_source: recipe.source,
+		p_cook_time_in_sec: recipe.cookTimeInSec,
+		p_prep_time_in_sec: recipe.prepTimeInSec,
+		p_initial_servings: recipe.servings,
+		p_profile_id: profileId,
+	});
