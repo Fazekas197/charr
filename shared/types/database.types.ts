@@ -425,7 +425,17 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      fn_add_recipe: {
+        Args: {
+          p_cook_time_in_sec: number
+          p_initial_servings: number
+          p_name: string
+          p_prep_time_in_sec: number
+          p_profile_id: string
+          p_source: string
+        }
+        Returns: number
+      }
     }
     Enums: {
       [_ in never]: never
