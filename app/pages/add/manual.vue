@@ -538,7 +538,8 @@
 				instructions: parsed.steps,
 			};
 
-			const created = await recipeStore.addRecipe(finalObject);
+			const recipeId = await recipeStore.addRecipe(finalObject);
+			await navigateTo(`/recipe/${recipeId}`);
 		} catch (e) {
 			console.error(e);
 			toast.add({
