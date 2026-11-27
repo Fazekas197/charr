@@ -1,5 +1,24 @@
 <template>
-	<h1 class="text-4xl font-sencodary">All Recipes</h1>
+	<div class="flex justify-between">
+		<h1 class="text-4xl font-sencodary">All Recipes</h1>
+		<UPopover>
+			<UButton
+				icon="material-symbols:person-rounded"
+				color="neutral"
+				variant="ghost"
+				class="w-fit bg-transparent"
+			/>
+
+			<template #content>
+				<UButton
+					label="Log Out"
+					variant="ghost"
+					class="rounded-none text-white"
+					@click="signOut"
+				/>
+			</template>
+		</UPopover>
+	</div>
 	<div class="flex gap-x-2 overflow-x-auto flex-nowrap">
 		<Label
 			v-for="tag in tagStore.tags"
@@ -24,6 +43,7 @@
 <script setup lang="ts">
 	const recipeStore = useRecipeStore();
 	const tagStore = useTagStore();
+	const supabase = useSupabaseClient();
 
 	await callOnce(async () => {
 		await Promise.all([recipeStore.fetchRecipes(), tagStore.fetchTags()]);
@@ -42,4 +62,12 @@
 			selectedTagIds.value.every((id) => r.tags.some((t) => t.id === id)),
 		),
 	);
+
+	async function signOut() {
+		try {
+			const { error } = await supabase.auth.signOut();
+			if (error) throw error;
+			await navigateTo("/auth/login");
+		} catch (error) {}
+	}
 </script>
