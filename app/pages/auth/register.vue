@@ -44,6 +44,7 @@
 </template>
 
 <script lang="ts" setup>
+	const supabase = useSupabaseClient();
 	import * as z from "zod";
 	import type { FormSubmitEvent } from "@nuxt/ui";
 
@@ -78,11 +79,24 @@
 
 	const toast = useToast();
 	async function onSubmit(event: FormSubmitEvent<Schema>) {
-		toast.add({
-			title: "Success",
-			description: "The form has been submitted.",
-			color: "success",
-		});
-		console.log(event.data);
+		try {
+			const { data, error } = await supabase.auth.signUp({
+				email: state.email || "",
+				password: state.password || "",
+			});
+			if (error) throw error;
+			toast.add({
+				title: "Success",
+				description: "You are now logged in",
+			});
+			await navigateTo("/");
+		} catch (error) {
+			console.log(error);
+			toast.add({
+				title: "Error",
+				color: "error",
+				description: "Something went wrong",
+			});
+		}
 	}
 </script>
