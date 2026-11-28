@@ -2,7 +2,7 @@
 	<NuxtLayout name="add-recipe">
 		<template #header>New recipe</template>
 
-		<RecipeForm />
+		<RecipeForm @submit="onSubmit" :submitting="submitting" />
 	</NuxtLayout>
 </template>
 
@@ -56,37 +56,36 @@
 		};
 	}
 
-	// async function onSubmit() {
-	// 	if (submitting.value) return;
-	// 	submitting.value = true;
+	async function onSubmit(state: FormState) {
+		if (submitting.value) return;
+		submitting.value = true;
 
-	// 	try {
-	// 		const hasText =
-	// 			state.value.ingredients.trim() ||
-	// 			state.value.instructions.trim();
+		try {
+			const hasText =
+				state.ingredients.trim() || state.instructions.trim();
 
-	// 		const parsed = hasText
-	// 			? await parseRecipeText(
-	// 					supabase,
-	// 					state.value.ingredients,
-	// 					state.value.instructions,
-	// 				)
-	// 			: { ingredients: [], steps: [] };
+			const parsed = hasText
+				? await parseRecipeText(
+						supabase,
+						state.ingredients,
+						state.instructions,
+					)
+				: { ingredients: [], steps: [] };
 
-	// 		const finalObject = buildPayload(state.value, parsed);
+			const finalObject = buildPayload(state, parsed);
 
-	// 		const recipeId = await recipeStore.addRecipe(finalObject);
-	// 		await navigateTo(`/recipe/${recipeId}`);
-	// 	} catch (e) {
-	// 		console.error(e);
-	// 		toast.add({
-	// 			title: "Something went wrong",
-	// 			description:
-	// 				e instanceof Error ? e.message : "Please try again.",
-	// 			color: "error",
-	// 		});
-	// 	} finally {
-	// 		submitting.value = false;
-	// 	}
-	// }
+			const recipeId = await recipeStore.addRecipe(finalObject);
+			await navigateTo(`/recipe/${recipeId}`);
+		} catch (e) {
+			console.error(e);
+			toast.add({
+				title: "Something went wrong",
+				description:
+					e instanceof Error ? e.message : "Please try again.",
+				color: "error",
+			});
+		} finally {
+			submitting.value = false;
+		}
+	}
 </script>

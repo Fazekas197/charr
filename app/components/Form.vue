@@ -1,5 +1,5 @@
 <template>
-	<UForm id="form" class="space-y-4" @submit="">
+	<UForm id="form" class="space-y-4" @submit="$emit('submit', state)">
 		<RecipePhotoUploadField v-model="state.photoFile" />
 
 		<UFormField label="Title">
@@ -54,11 +54,19 @@
 				v-model="state.source"
 			/>
 		</UFormField>
-		<UButton label="Import Recipe" type="submit" form="form" />
+		<UButton
+			label="Import Recipe"
+			type="submit"
+			form="form"
+			:loading="submitting"
+		/>
 	</UForm>
 </template>
 
 <script lang="ts" setup>
+	defineEmits(["submit"]);
+	defineProps(["submitting"]);
+
 	const state = ref<FormState>({
 		title: "",
 		ingredients: "",
