@@ -70,10 +70,7 @@
 			(c) => c.name.toLowerCase() === trimmed.toLowerCase(),
 		)?.id;
 
-		if (
-			existingId &&
-			!modelValue.value.fromExisting.includes(existingId)
-		) {
+		if (existingId && !modelValue.value.fromExisting.includes(existingId)) {
 			modelValue.value.fromExisting.push(existingId);
 		}
 

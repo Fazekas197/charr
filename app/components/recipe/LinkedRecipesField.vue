@@ -49,6 +49,8 @@
 
 	const recipeStore = useRecipeStore();
 
+	await recipeStore.fetchRecipes();
+
 	const available = computed(() =>
 		recipeStore.recipes
 			.filter(
