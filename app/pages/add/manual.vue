@@ -2,74 +2,7 @@
 	<NuxtLayout name="add-recipe">
 		<template #header>New recipe</template>
 
-		<UForm id="form" class="space-y-4" @submit="onSubmit">
-			<RecipePhotoUploadField v-model="state.photoFile" />
-
-			<UFormField label="Title">
-				<UInput
-					placeholder="ex: beef stew"
-					size="xl"
-					v-model="state.title"
-				/>
-			</UFormField>
-
-			<UFormField label="Ingredients">
-				<UTextarea
-					:placeholder="`200g flour\n2 tbsp oil`"
-					size="xl"
-					:rows="4"
-					v-model="state.ingredients"
-				/>
-
-				<RecipeLinkedRecipesField v-model="state.linkedRecipes" />
-			</UFormField>
-
-			<UFormField label="Instructions">
-				<UTextarea
-					:placeholder="`1. Cut all the vegies`"
-					size="xl"
-					:rows="4"
-					v-model="state.instructions"
-				/>
-			</UFormField>
-
-			<RecipeServeWithField v-model="state.serveWith" />
-
-			<UFormField label="Servings">
-				<UInput
-					placeholder="Add the number of servings"
-					size="xl"
-					v-model.number="state.servings"
-					min="1"
-				/>
-			</UFormField>
-
-			<RecipeDurationField
-				label="Prep time"
-				v-model="state.prepTimeInSec"
-			/>
-			<RecipeDurationField
-				label="Cook time"
-				v-model="state.cookTimeInSec"
-			/>
-
-			<RecipeCollectionsField v-model="state.collections" />
-			<RecipeTagsField v-model="state.tags" />
-
-			<UFormField label="Source">
-				<UInput
-					placeholder="Add a source link"
-					size="xl"
-					v-model="state.source"
-				/>
-			</UFormField>
-			<UButton
-				label="Import Recipe"
-				type="submit"
-				form="form"
-				:loading="submitting"
-			/>
-		</UForm>
+		<RecipeForm />
 	</NuxtLayout>
 </template>
 
@@ -89,21 +22,6 @@
 			collectionStore.fetchCollections(),
 			tagsStore.fetchTags(),
 		]);
-	});
-
-	const state = ref<FormState>({
-		title: "",
-		ingredients: "",
-		linkedRecipes: [],
-		instructions: "",
-		serveWith: [],
-		servings: 1,
-		prepTimeInSec: null,
-		cookTimeInSec: null,
-		collections: { fromExisting: [], fromAdded: [] },
-		tags: { fromExisting: [], fromAdded: [] },
-		source: "",
-		photoFile: null,
 	});
 
 	const submitting = ref(false);
@@ -138,37 +56,37 @@
 		};
 	}
 
-	async function onSubmit() {
-		if (submitting.value) return;
-		submitting.value = true;
+	// async function onSubmit() {
+	// 	if (submitting.value) return;
+	// 	submitting.value = true;
 
-		try {
-			const hasText =
-				state.value.ingredients.trim() ||
-				state.value.instructions.trim();
+	// 	try {
+	// 		const hasText =
+	// 			state.value.ingredients.trim() ||
+	// 			state.value.instructions.trim();
 
-			const parsed = hasText
-				? await parseRecipeText(
-						supabase,
-						state.value.ingredients,
-						state.value.instructions,
-					)
-				: { ingredients: [], steps: [] };
+	// 		const parsed = hasText
+	// 			? await parseRecipeText(
+	// 					supabase,
+	// 					state.value.ingredients,
+	// 					state.value.instructions,
+	// 				)
+	// 			: { ingredients: [], steps: [] };
 
-			const finalObject = buildPayload(state.value, parsed);
+	// 		const finalObject = buildPayload(state.value, parsed);
 
-			const recipeId = await recipeStore.addRecipe(finalObject);
-			await navigateTo(`/recipe/${recipeId}`);
-		} catch (e) {
-			console.error(e);
-			toast.add({
-				title: "Something went wrong",
-				description:
-					e instanceof Error ? e.message : "Please try again.",
-				color: "error",
-			});
-		} finally {
-			submitting.value = false;
-		}
-	}
+	// 		const recipeId = await recipeStore.addRecipe(finalObject);
+	// 		await navigateTo(`/recipe/${recipeId}`);
+	// 	} catch (e) {
+	// 		console.error(e);
+	// 		toast.add({
+	// 			title: "Something went wrong",
+	// 			description:
+	// 				e instanceof Error ? e.message : "Please try again.",
+	// 			color: "error",
+	// 		});
+	// 	} finally {
+	// 		submitting.value = false;
+	// 	}
+	// }
 </script>

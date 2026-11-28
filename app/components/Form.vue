@@ -1,0 +1,76 @@
+<template>
+	<UForm id="form" class="space-y-4" @submit="">
+		<RecipePhotoUploadField v-model="state.photoFile" />
+
+		<UFormField label="Title">
+			<UInput
+				placeholder="ex: beef stew"
+				size="xl"
+				v-model="state.title"
+			/>
+		</UFormField>
+
+		<UFormField label="Ingredients">
+			<UTextarea
+				:placeholder="`200g flour\n2 tbsp oil`"
+				size="xl"
+				:rows="4"
+				v-model="state.ingredients"
+			/>
+
+			<RecipeLinkedRecipesField v-model="state.linkedRecipes" />
+		</UFormField>
+
+		<UFormField label="Instructions">
+			<UTextarea
+				:placeholder="`1. Cut all the vegies`"
+				size="xl"
+				:rows="4"
+				v-model="state.instructions"
+			/>
+		</UFormField>
+
+		<RecipeServeWithField v-model="state.serveWith" />
+
+		<UFormField label="Servings">
+			<UInput
+				placeholder="Add the number of servings"
+				size="xl"
+				v-model.number="state.servings"
+				min="1"
+			/>
+		</UFormField>
+
+		<RecipeDurationField label="Prep time" v-model="state.prepTimeInSec" />
+		<RecipeDurationField label="Cook time" v-model="state.cookTimeInSec" />
+
+		<RecipeCollectionsField v-model="state.collections" />
+		<RecipeTagsField v-model="state.tags" />
+
+		<UFormField label="Source">
+			<UInput
+				placeholder="Add a source link"
+				size="xl"
+				v-model="state.source"
+			/>
+		</UFormField>
+		<UButton label="Import Recipe" type="submit" form="form" />
+	</UForm>
+</template>
+
+<script lang="ts" setup>
+	const state = ref<FormState>({
+		title: "",
+		ingredients: "",
+		linkedRecipes: [],
+		instructions: "",
+		serveWith: [],
+		servings: 1,
+		prepTimeInSec: null,
+		cookTimeInSec: null,
+		collections: { fromExisting: [], fromAdded: [] },
+		tags: { fromExisting: [], fromAdded: [] },
+		source: "",
+		photoFile: null,
+	});
+</script>
