@@ -67,9 +67,15 @@
 
 <script lang="ts" setup>
 	defineEmits(["submit"]);
-	defineProps(["submitting"]);
+	const props = defineProps({
+		submitting: { type: Boolean, default: false },
+		recipeData: {
+			type: Object as PropType<EditFormState>,
+			required: false,
+		},
+	});
 
-	const state = ref<CreateFormState | EditFormState>({
+	const getDefaultState = (): CreateFormState => ({
 		title: "",
 		ingredients: "",
 		linkedRecipes: [],
@@ -83,4 +89,18 @@
 		source: "",
 		photoFile: null,
 	});
+
+	const state = ref<CreateFormState | EditFormState>(getDefaultState());
+
+	watch(
+		() => props.recipeData,
+		(newData) => {
+			if (newData && Object.keys(newData).length > 0) {
+				state.value = structuredClone(toRaw(newData));
+			} else {
+				state.value = getDefaultState();
+			}
+		},
+		{ immediate: true },
+	);
 </script>
