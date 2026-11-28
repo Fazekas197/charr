@@ -76,6 +76,19 @@ export const useRecipeStore = defineStore("recipes", () => {
 		return recipeId;
 	}
 
+	async function deleteRecipe(recipeId: number) {
+		try {
+			const profileId = useProfileId();
+			const recipe = getRecipeById(recipeId);
+			if (!recipe) throw new Error("Recipe not found");
+
+			await deleteRecipeQuery(supabase, recipeId, profileId);
+			recipes.value = recipes.value.filter((r) => r.id !== recipeId);
+		} catch (error) {
+			console.error("Error deleting recipe:", error);
+		}
+	}
+
 	return {
 		recipes,
 		fetchRecipes,
@@ -83,5 +96,6 @@ export const useRecipeStore = defineStore("recipes", () => {
 		fetchRecipeById,
 		getRecipesByCollection,
 		addRecipe,
+		deleteRecipe,
 	};
 });

@@ -61,6 +61,7 @@ export function toRecipeDetail(r: RecipeRow): RecipeDetail {
 		),
 	};
 }
+
 export const addRecipeQuery = (
 	supabase: SupabaseClient<Database>,
 	profileId: string,
@@ -85,3 +86,14 @@ export const addRecipeQuery = (
 		p_collections: recipe.collections,
 		p_tags: recipe.tags,
 	});
+
+export const deleteRecipeQuery = (
+	supabase: SupabaseClient<Database>,
+	recipeId: number,
+	profileId: string,
+) =>
+	supabase
+		.from("recipes")
+		.delete()
+		.eq("id", recipeId)
+		.eq("profile_id", profileId);

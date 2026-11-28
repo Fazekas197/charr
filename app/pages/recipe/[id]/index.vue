@@ -37,6 +37,10 @@
 							label="Delete"
 							variant="link"
 							class="rounded-none bg-transparent text-red-500"
+							@click="
+								recipeStore.deleteRecipe(id);
+								navigateTo('/');
+							"
 						/>
 					</template>
 				</UPopover>
