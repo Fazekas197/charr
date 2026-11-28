@@ -91,13 +91,13 @@ export type Database = {
         }
         Insert: {
           cook_log_id: number
-          id?: never
+          id?: number
           note?: string | null
           step_nr: number
         }
         Update: {
           cook_log_id?: number
-          id?: never
+          id?: number
           note?: string | null
           step_nr?: number
         }
@@ -123,7 +123,7 @@ export type Database = {
         Insert: {
           cooked_at?: string
           created_at?: string
-          id?: never
+          id?: number
           profile_id: string
           recipe_id: number
           servings?: number | null
@@ -131,7 +131,7 @@ export type Database = {
         Update: {
           cooked_at?: string
           created_at?: string
-          id?: never
+          id?: number
           profile_id?: string
           recipe_id?: number
           servings?: number | null
