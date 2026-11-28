@@ -3,7 +3,7 @@
 		<template #header>New recipe</template>
 
 		<UForm id="form" class="space-y-4" @submit="onSubmit">
-			<RecipePhotoUploadField v-model="photoFile" />
+			<RecipePhotoUploadField v-model="state.photoFile" />
 
 			<UFormField label="Title">
 				<UInput
@@ -91,37 +91,7 @@
 		]);
 	});
 
-	const photoFile = ref<File | null>(null);
-
-	type State = {
-		title: string;
-		ingredients: string;
-		linkedRecipes: {
-			id: number;
-			name: string;
-			qty: number | null;
-			qty_measurement: string | undefined;
-		}[];
-		instructions: string;
-		serveWith: {
-			id: number;
-			name: string;
-		}[];
-		servings: number | null;
-		prepTimeInSec: number | null;
-		cookTimeInSec: number | null;
-		collections: {
-			fromExisting: number[];
-			fromAdded: string[];
-		};
-		tags: {
-			fromExisting: number[];
-			fromAdded: string[];
-		};
-		source: string;
-	};
-
-	const state = ref<State>({
+	const state = ref<FormState>({
 		title: "",
 		ingredients: "",
 		linkedRecipes: [],
@@ -133,14 +103,14 @@
 		collections: { fromExisting: [], fromAdded: [] },
 		tags: { fromExisting: [], fromAdded: [] },
 		source: "",
+		photoFile: null,
 	});
 
 	const submitting = ref(false);
 	const toast = useToast();
 
 	function buildPayload(
-		s: State,
-		photo: File | null,
+		s: FormState,
 		parsed: {
 			ingredients: CreateRecipeInput["ingredients"];
 			steps: CreateRecipeInput["instructions"];
@@ -158,7 +128,7 @@
 			prepTimeInSec: s.prepTimeInSec || null,
 			cookTimeInSec: s.cookTimeInSec || null,
 			source: s.source,
-			photo,
+			photo: s.photoFile,
 			ingredients: parsed.ingredients,
 			instructions: parsed.steps,
 			linkedRecipes,
@@ -185,11 +155,7 @@
 					)
 				: { ingredients: [], steps: [] };
 
-			const finalObject = buildPayload(
-				state.value,
-				photoFile.value,
-				parsed,
-			);
+			const finalObject = buildPayload(state.value, parsed);
 
 			const recipeId = await recipeStore.addRecipe(finalObject);
 			await navigateTo(`/recipe/${recipeId}`);
