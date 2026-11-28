@@ -18,7 +18,7 @@
 	const toast = useToast();
 
 	function buildPayload(
-		s: FormState,
+		s: CreateFormState,
 		parsed: {
 			ingredients: CreateRecipeInput["ingredients"];
 			steps: CreateRecipeInput["instructions"];
@@ -46,7 +46,7 @@
 		};
 	}
 
-	async function onSubmit(state: FormState) {
+	async function onSubmit(state: CreateFormState) {
 		if (submitting.value) return;
 		submitting.value = true;
 

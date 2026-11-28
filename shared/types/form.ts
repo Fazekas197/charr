@@ -1,4 +1,4 @@
-export type FormState = {
+export type CreateFormState = {
 	title: string;
 	ingredients: string;
 	linkedRecipes: {
@@ -25,4 +25,12 @@ export type FormState = {
 	};
 	source: string;
 	photoFile: File | null;
+};
+
+export type EditFormState = Omit<
+	CreateFormState,
+	"ingredients" | "instructions"
+> & {
+	ingredients: RecipeDetail["ingredients"];
+	instructions: RecipeDetail["steps"];
 };
