@@ -26,7 +26,20 @@
 			</button>
 			<div class="flex items-center gap-3">
 				<UIcon name="material-symbols:history-rounded" class="size-8" />
-				<UIcon name="i-heroicons-ellipsis-vertical" class="size-8" />
+				<UPopover>
+					<UIcon
+						name="i-heroicons-ellipsis-vertical"
+						class="size-8"
+					/>
+
+					<template #content>
+						<UButton
+							label="Delete"
+							variant="link"
+							class="rounded-none bg-transparent text-red-500"
+						/>
+					</template>
+				</UPopover>
 			</div>
 		</div>
 	</div>
