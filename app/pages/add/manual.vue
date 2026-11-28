@@ -13,16 +13,6 @@
 
 	const recipeStore = useRecipeStore();
 	const supabase = useSupabaseClient();
-	const collectionStore = useCollectionStore();
-	const tagsStore = useTagStore();
-
-	await callOnce(async () => {
-		await Promise.all([
-			recipeStore.fetchRecipes(),
-			collectionStore.fetchCollections(),
-			tagsStore.fetchTags(),
-		]);
-	});
 
 	const submitting = ref(false);
 	const toast = useToast();
