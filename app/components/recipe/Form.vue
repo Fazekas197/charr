@@ -12,6 +12,7 @@
 
 		<UFormField label="Ingredients">
 			<UTextarea
+				v-if="typeof state.ingredients === 'string'"
 				:placeholder="`200g flour\n2 tbsp oil`"
 				size="xl"
 				:rows="4"
@@ -23,6 +24,7 @@
 
 		<UFormField label="Instructions">
 			<UTextarea
+				v-if="typeof state.instructions === 'string'"
 				:placeholder="`1. Cut all the vegies`"
 				size="xl"
 				:rows="4"
@@ -67,7 +69,7 @@
 	defineEmits(["submit"]);
 	defineProps(["submitting"]);
 
-	const state = ref<FormState>({
+	const state = ref<CreateFormState | EditFormState>({
 		title: "",
 		ingredients: "",
 		linkedRecipes: [],
