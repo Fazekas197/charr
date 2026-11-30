@@ -19,6 +19,8 @@
 				v-model="state.ingredients"
 			/>
 
+			<RecipeIngredientsField v-else v-model="state.ingredients" />
+
 			<RecipeLinkedRecipesField v-model="state.linkedRecipes" />
 		</UFormField>
 
