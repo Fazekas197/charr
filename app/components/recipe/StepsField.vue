@@ -15,6 +15,11 @@
 				class="size-7 cursor-pointer"
 			/>
 		</div>
+		<UButton
+			icon="material-symbols:add-circle-outline-rounded"
+			variant="outline"
+			@click="addStep()"
+		/>
 	</div>
 </template>
 
@@ -22,4 +27,14 @@
 	const modelValue = defineModel<EditFormState["instructions"]>({
 		required: true,
 	});
+
+	const newStepIndex = ref<number>(0);
+
+	function addStep() {
+		newStepIndex.value--;
+		modelValue.value.push({
+			step_nr: newStepIndex.value,
+			text: "",
+		});
+	}
 </script>
