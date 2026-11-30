@@ -11,6 +11,7 @@ export type RecipeDetail = {
 	tags: Tag[];
 	collections: Pick<Collection, "id" | "name">[];
 	ingredients: {
+		id: number;
 		name: string;
 		qty: number | null;
 		qty_measurement: string | null;
