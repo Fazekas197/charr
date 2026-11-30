@@ -32,6 +32,8 @@
 				:rows="4"
 				v-model="state.instructions"
 			/>
+
+			<RecipeStepsField v-else v-model="state.instructions" />
 		</UFormField>
 
 		<RecipeServeWithField v-model="state.serveWith" />
