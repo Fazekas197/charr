@@ -1,5 +1,5 @@
 <template>
-	<div>
+	<div class="space-y-2">
 		<div
 			v-for="(value, index) in modelValue"
 			:key="value.id"
@@ -26,6 +26,11 @@
 				class="size-7 cursor-pointer"
 			/>
 		</div>
+		<UButton
+			icon="material-symbols:add-circle-outline-rounded"
+			variant="outline"
+			@click="addIngredient()"
+		/>
 	</div>
 </template>
 
@@ -33,4 +38,17 @@
 	const modelValue = defineModel<RecipeDetail["ingredients"]>({
 		required: true,
 	});
+
+	const newIngredientIndex = ref<number>(0);
+
+	function addIngredient() {
+		newIngredientIndex.value--;
+
+		modelValue.value.push({
+			id: newIngredientIndex.value,
+			name: "",
+			qty: null,
+			qty_measurement: "",
+		});
+	}
 </script>
