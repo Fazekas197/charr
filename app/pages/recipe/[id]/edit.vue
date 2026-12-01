@@ -29,6 +29,7 @@
 		linkedRecipes: currentRecipe.ingredients
 			.filter((ing) => ing.recipe_id !== undefined)
 			.map((ing) => ({
+				recipeIngredientId: ing.id,
 				id: ing.recipe_id as number,
 				name: ing.name,
 				qty: ing.qty,
@@ -59,6 +60,7 @@
 			photo: state.photoFile,
 			img_path: state.img_path,
 			ingredients: state.ingredients.map((ing) => ({
+				id: ing.id > 0 ? ing.id : null,
 				name: ing.name,
 				qty: ing.qty,
 				qty_measurement: ing.qty_measurement,
@@ -67,7 +69,13 @@
 				step_nr: index + 1,
 				step_text: inst.text,
 			})),
-			linkedRecipes: state.linkedRecipes,
+			linkedRecipes: state.linkedRecipes.map((lr) => ({
+				recipeIngredientId: lr.recipeIngredientId ?? null,
+				id: lr.id,
+				name: lr.name,
+				qty: lr.qty,
+				qty_measurement: lr.qty_measurement,
+			})),
 			serveWith: state.serveWith.map((sw) => sw.id),
 			collections: state.collections,
 			tags: state.tags,

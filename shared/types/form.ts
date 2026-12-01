@@ -29,9 +29,12 @@ export type CreateFormState = {
 
 export type EditFormState = Omit<
 	CreateFormState,
-	"ingredients" | "instructions"
+	"ingredients" | "instructions" | "linkedRecipes"
 > & {
 	ingredients: RecipeDetail["ingredients"];
 	instructions: RecipeDetail["steps"];
+	linkedRecipes: (CreateFormState["linkedRecipes"][number] & {
+		recipeIngredientId?: number;
+	})[];
 	img_path: string | null;
 };

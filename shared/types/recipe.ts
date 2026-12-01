@@ -52,6 +52,15 @@ export type CreateRecipeInput = {
 	};
 };
 
-export type UpdateRecipeInput = CreateRecipeInput & {
+export type UpdateRecipeInput = Omit<
+	CreateRecipeInput,
+	"ingredients" | "linkedRecipes"
+> & {
 	img_path: string | null;
+	ingredients: (CreateRecipeInput["ingredients"][number] & {
+		id: number | null;
+	})[];
+	linkedRecipes: (CreateRecipeInput["linkedRecipes"][number] & {
+		recipeIngredientId: number | null;
+	})[];
 };
