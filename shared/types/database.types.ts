@@ -21,6 +21,7 @@ export type Database = {
           name: string | null
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -51,6 +52,7 @@ export type Database = {
           new_qty: number | null
           new_qty_measurement: string | null
         }
+        ComputedFields: never
         Insert: {
           cook_log_id: number
           id?: number
@@ -89,6 +91,7 @@ export type Database = {
           note: string | null
           step_nr: number
         }
+        ComputedFields: never
         Insert: {
           cook_log_id: number
           id?: number
@@ -120,6 +123,7 @@ export type Database = {
           recipe_id: number
           servings: number | null
         }
+        ComputedFields: never
         Insert: {
           cooked_at?: string
           created_at?: string
@@ -160,6 +164,7 @@ export type Database = {
           id: string
           last_name: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           first_name?: string | null
@@ -184,6 +189,7 @@ export type Database = {
           recipe_as_ingredient: number | null
           recipe_id: number | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -225,6 +231,7 @@ export type Database = {
           primary_recipe: number
           serves_with: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           primary_recipe: number
@@ -259,6 +266,7 @@ export type Database = {
           step_nr: number
           step_text: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           recipe_id: number
@@ -293,6 +301,7 @@ export type Database = {
           profile_id: string | null
           source: string | null
         }
+        ComputedFields: never
         Insert: {
           cook_time_in_sec?: number | null
           created_at?: string
@@ -331,6 +340,7 @@ export type Database = {
           created_at: string
           recipe_id: number
         }
+        ComputedFields: never
         Insert: {
           collection_id: number
           created_at?: string
@@ -364,6 +374,7 @@ export type Database = {
           recipe_id: number
           tag_id: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           recipe_id: number
@@ -398,6 +409,7 @@ export type Database = {
           name: string | null
           profile_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: number
@@ -440,6 +452,25 @@ export type Database = {
           p_serve_with?: number[]
           p_source: string
           p_tags?: Json
+        }
+        Returns: number
+      }
+      fn_update_recipe: {
+        Args: {
+          p_collections: Json
+          p_cook_time_in_sec: number
+          p_img_path: string
+          p_ingredients: Json
+          p_initial_servings: number
+          p_instructions: Json
+          p_linked_recipes: Json
+          p_name: string
+          p_prep_time_in_sec: number
+          p_profile_id: string
+          p_recipe_id: number
+          p_serve_with: number[]
+          p_source: string
+          p_tags: Json
         }
         Returns: number
       }

@@ -89,6 +89,35 @@ export const addRecipeQuery = (
 		p_tags: recipe.tags,
 	});
 
+export const updateRecipeQuery = (
+	supabase: SupabaseClient<Database>,
+	profileId: string,
+	recipeId: number,
+	recipe: UpdateRecipeInput,
+	imgPath: string | null,
+) =>
+	supabase.rpc("fn_update_recipe", {
+		p_recipe_id: recipeId,
+		p_name: recipe.title,
+		p_source: recipe.source,
+		p_cook_time_in_sec: recipe.cookTimeInSec as number,
+		p_prep_time_in_sec: recipe.prepTimeInSec as number,
+		p_initial_servings: recipe.servings,
+		p_profile_id: profileId,
+		p_img_path: imgPath as string,
+		p_ingredients: recipe.ingredients,
+		p_instructions: recipe.instructions,
+		p_linked_recipes: recipe.linkedRecipes.map((lr) => ({
+			recipe_ingredient_id: lr.recipeIngredientId,
+			id: lr.id,
+			qty: lr.qty,
+			qty_measurement: lr.qty_measurement ?? null,
+		})),
+		p_serve_with: recipe.serveWith,
+		p_collections: recipe.collections,
+		p_tags: recipe.tags,
+	});
+
 export const deleteRecipeQuery = (
 	supabase: SupabaseClient<Database>,
 	recipeId: number,
