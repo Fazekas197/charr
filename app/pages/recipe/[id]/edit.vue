@@ -2,7 +2,11 @@
 	<NuxtLayout name="add-recipe">
 		<template #header>Edit recipe</template>
 
-		<RecipeForm :recipe-data="recipe" />
+		<RecipeForm
+			:recipe-data="recipe"
+			:submitting="submitting"
+			@submit="onSubmit"
+		/>
 	</NuxtLayout>
 </template>
 
@@ -83,5 +87,20 @@
 			prepTimeInSec: state.prepTimeInSec,
 			source: state.source || "",
 		};
+	}
+
+	const submitting = ref<boolean>(false);
+	async function onSubmit(state: EditFormState) {
+		submitting.value = true;
+
+		try {
+			const payload = buildUpdatePayload(state);
+
+			await recipeStore.updateRecipe(Number(router.params.id), payload);
+
+			await navigateTo(`/recipe/${Number(router.params.id)}`);
+		} finally {
+			submitting.value = false;
+		}
 	}
 </script>

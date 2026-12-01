@@ -83,7 +83,7 @@
 		</div>
 		<!-- Ingredients -->
 		<div class="space-y-3">
-			<h3 class="text-lg text-white/50">Instructions</h3>
+			<h3 class="text-lg text-white/50">Ingredients</h3>
 			<div
 				v-for="ingredient in recipe?.ingredients"
 				class="flex justify-between ml-6 border-b-2 border-white/50 space-y-2"
