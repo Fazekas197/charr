@@ -99,8 +99,10 @@
 	watch(
 		() => props.recipeData,
 		(newData) => {
-			if (newData && Object.keys(newData).length > 0) {
-				state.value = structuredClone(toRaw(newData));
+			if (newData) {
+				state.value = JSON.parse(
+					JSON.stringify(newData),
+				) as EditFormState;
 			} else {
 				state.value = getDefaultState();
 			}
