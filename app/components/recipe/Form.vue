@@ -1,6 +1,9 @@
 <template>
 	<UForm id="form" class="space-y-4" @submit="$emit('submit', state)">
-		<RecipePhotoUploadField v-model="state.photoFile" />
+		<RecipePhotoUploadField
+			v-model="state.photoFile"
+			:img-path="'img_path' in state ? state.img_path : null"
+		/>
 
 		<UFormField label="Title">
 			<UInput
