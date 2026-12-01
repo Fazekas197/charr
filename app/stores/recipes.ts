@@ -76,6 +76,45 @@ export const useRecipeStore = defineStore("recipes", () => {
 		return recipeId;
 	}
 
+	async function updateRecipe(recipeId: number, input: UpdateRecipeInput) {
+		const profileId = useProfileId();
+		const newImgPath = input.photo
+			? await uploadRecipePhoto(supabase, profileId, input.photo)
+			: null;
+
+		const imgPath = newImgPath ?? input.img_path;
+
+		try {
+			const { error } = await updateRecipeQuery(
+				supabase,
+				profileId,
+				recipeId,
+				input,
+				imgPath,
+			);
+			if (error) throw error;
+		} catch (err) {
+			if (newImgPath) {
+				await deleteRecipePhoto(supabase, newImgPath).catch(
+					console.error,
+				);
+			}
+			throw err;
+		}
+
+		if (newImgPath && input.img_path && input.img_path !== newImgPath) {
+			await deleteRecipePhoto(supabase, input.img_path).catch(
+				console.error,
+			);
+		}
+
+		await Promise.all([
+			fetchRecipes(),
+			collectionStore.fetchCollections(),
+			tagStore.fetchTags(),
+		]);
+	}
+
 	async function deleteRecipe(recipeId: number) {
 		try {
 			const profileId = useProfileId();
@@ -96,6 +135,7 @@ export const useRecipeStore = defineStore("recipes", () => {
 		fetchRecipeById,
 		getRecipesByCollection,
 		addRecipe,
+		updateRecipe,
 		deleteRecipe,
 	};
 });
