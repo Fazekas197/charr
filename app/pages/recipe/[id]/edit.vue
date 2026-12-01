@@ -51,4 +51,29 @@
 		img_path: currentRecipe.img_path,
 		photoFile: null,
 	};
+
+	function buildUpdatePayload(state: EditFormState): UpdateRecipeInput {
+		return {
+			title: state.title,
+			servings: state.servings ?? 1,
+			photo: state.photoFile,
+			img_path: state.img_path,
+			ingredients: state.ingredients.map((ing) => ({
+				name: ing.name,
+				qty: ing.qty,
+				qty_measurement: ing.qty_measurement,
+			})),
+			instructions: state.instructions.map((inst, index) => ({
+				step_nr: index + 1,
+				step_text: inst.text,
+			})),
+			linkedRecipes: state.linkedRecipes,
+			serveWith: state.serveWith.map((sw) => sw.id),
+			collections: state.collections,
+			tags: state.tags,
+			cookTimeInSec: state.cookTimeInSec,
+			prepTimeInSec: state.prepTimeInSec,
+			source: state.source || "",
+		};
+	}
 </script>
