@@ -34,6 +34,12 @@
 
 					<template #content>
 						<UButton
+							label="Edit"
+							variant="link"
+							class="rounded-none bg-transparent"
+							@click="navigateTo(`/recipe/${id}/edit`)"
+						/>
+						<UButton
 							label="Delete"
 							variant="link"
 							class="rounded-none bg-transparent text-red-500"
