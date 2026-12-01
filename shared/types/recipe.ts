@@ -51,3 +51,7 @@ export type CreateRecipeInput = {
 		fromAdded: string[];
 	};
 };
+
+export type UpdateRecipeInput = CreateRecipeInput & {
+	img_path: string | null;
+};
