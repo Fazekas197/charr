@@ -60,6 +60,7 @@ export function toRecipeDetail(r: RecipeRow): RecipeDetail {
 				? [{ id: row.serves.id, name: row.serves.name ?? "" }]
 				: [],
 		),
+		source: r.source ?? null,
 	};
 }
 

@@ -57,7 +57,7 @@
 			<UInput
 				placeholder="Add a source link"
 				size="xl"
-				v-model="state.source"
+				v-model.nullable="state.source"
 			/>
 		</UFormField>
 		<UButton

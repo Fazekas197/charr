@@ -23,7 +23,7 @@ export type CreateFormState = {
 		fromExisting: number[];
 		fromAdded: string[];
 	};
-	source: string;
+	source: string | null;
 	photoFile: File | null;
 };
 
@@ -33,4 +33,5 @@ export type EditFormState = Omit<
 > & {
 	ingredients: RecipeDetail["ingredients"];
 	instructions: RecipeDetail["steps"];
+	img_path: string | null;
 };

@@ -19,6 +19,7 @@ export type RecipeDetail = {
 	}[];
 	steps: { step_nr: number; text: string }[];
 	serve_with: { id: number; name: string }[];
+	source: string | null;
 };
 
 export type CreateRecipeInput = {
