@@ -17,7 +17,7 @@
 		<input
 			id="photo-upload"
 			type="file"
-			accept="image/*"
+			accept="image/*, .heic, .heif"
 			class="sr-only"
 			@change="onPhotoChange"
 		/>
@@ -25,15 +25,43 @@
 </template>
 
 <script setup lang="ts">
+	import { heicTo, isHeic } from "heic-to";
+
 	const modelValue = defineModel<File | null>({ default: null });
 
 	const props = defineProps<{
 		imgPath?: string | null;
 	}>();
 
-	function onPhotoChange(event: Event) {
+	async function onPhotoChange(event: Event) {
 		const input = event.target as HTMLInputElement;
-		modelValue.value = input.files?.[0] ?? null;
+		const file = input.files?.[0];
+
+		if (!file) return;
+
+		try {
+			if (await isHeic(file)) {
+				const jpegBlob = await heicTo({
+					blob: file,
+					type: "image/jpeg",
+					quality: 0.85,
+				});
+
+				modelValue.value = new File(
+					[jpegBlob],
+					file.name.replace(/\.(heic|heif)$/i, "") + ".jpg",
+					{
+						type: "image/jpeg",
+						lastModified: file.lastModified,
+					},
+				);
+			} else {
+				modelValue.value = file;
+			}
+		} catch (error) {
+			console.error("Error processing image:", error);
+			input.value = "";
+		}
 	}
 
 	const filePreviewUrl = ref<string | null>(null);
