@@ -16,7 +16,7 @@
 			class="absolute top-0 left-0 right-0 flex items-center justify-between px-6 py-4"
 		>
 			<button
-				@click="$router.back()"
+				@click="navigateTo('/')"
 				class="flex items-center hover:opacity-75 transition-opacity"
 			>
 				<UIcon
