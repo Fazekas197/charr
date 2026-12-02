@@ -64,7 +64,7 @@
 			/>
 		</UFormField>
 		<UButton
-			label="Import Recipe"
+			:label="isEditMode ? 'Edit Recipe' : 'Import Recipe'"
 			type="submit"
 			form="form"
 			:loading="submitting"
@@ -98,6 +98,7 @@
 	});
 
 	const state = ref<CreateFormState | EditFormState>(getDefaultState());
+	const isEditMode = computed(() => "img_path" in state.value);
 
 	watch(
 		() => props.recipeData,
