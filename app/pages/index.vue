@@ -28,10 +28,11 @@
 			@click="toggleTag(tag.id)"
 		/>
 	</div>
-	<div class="flex flex-wrap gap-4">
+	<div class="grid grid-cols-2 gap-4">
 		<RecipeCard
 			v-for="recipe in filteredRecipes"
 			:key="recipe.id"
+			class="w-full max-w-full!"
 			:img-src="useRecipeImage(recipe.img_path)"
 			:title="recipe.name"
 			:desc="`${useFormatTime(recipe.prepTimeInSec)} prep · ${useFormatTime(recipe.cookTimeInSec)} cook`"
