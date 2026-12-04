@@ -1,7 +1,7 @@
 <template>
 	<div class="relative h-[40vh]">
 		<img
-			src="/image.png"
+			src="/default.jpg"
 			alt=""
 			class="rounded-b-4xl w-full h-full object-cover"
 		/>
