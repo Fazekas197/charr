@@ -23,6 +23,9 @@ export default defineNuxtConfig({
 			"apple-touch-icon.png",
 			"icons/icon.svg",
 		],
+		workbox: {
+			navigateFallback: null,
+		},
 		manifest: {
 			name: "Charr",
 			short_name: "Charr",
