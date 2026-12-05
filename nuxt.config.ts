@@ -34,7 +34,7 @@ export default defineNuxtConfig({
 			scope: "/",
 			display: "standalone",
 			background_color: "#121211",
-			theme_color: "#eaefb8",
+			theme_color: "#121211",
 			icons: [
 				{
 					src: "/icons/icon-192x192.png",
