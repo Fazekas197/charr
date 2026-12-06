@@ -35,6 +35,68 @@ const RecipeFromTextResultSchema: z.ZodType<RecipeFromTextResult> = z.object({
 	),
 });
 
+const responseJsonSchema = {
+	name: "recipe",
+	strict: true,
+	schema: {
+		type: "object",
+		additionalProperties: false,
+		required: [
+			"cookTimeInSec",
+			"prepTimeInSec",
+			"servings",
+			"title",
+			"ingredients",
+			"instructions",
+		],
+		properties: {
+			title: {
+				type: "string",
+			},
+			servings: {
+				type: "integer",
+				minimum: 1,
+			},
+			prepTimeInSec: {
+				type: ["number", "null"],
+				exclusiveMinimum: 0,
+			},
+			cookTimeInSec: {
+				type: ["number", "null"],
+				exclusiveMinimum: 0,
+			},
+			ingredients: {
+				type: "array",
+				items: {
+					type: "object",
+					additionalProperties: false,
+					required: ["name", "qty", "qty_measurement"],
+					properties: {
+						name: { type: "string" },
+						qty: { type: ["number", "null"] },
+						qty_measurement: {
+							type: ["string", "null"],
+							enum: [...UNITS, null],
+						},
+					},
+				},
+			},
+			instructions: {
+				type: "array",
+				items: {
+					type: "object",
+					additionalProperties: false,
+					required: ["step_nr", "step_text"],
+					properties: {
+						step_nr: { type: "integer" },
+						step_text: { type: "string" },
+					},
+				},
+			},
+		},
+	},
+};
+
 export default {
 	fetch: withSupabase({ auth: "user" }, async (req) => {
 		try {
