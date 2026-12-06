@@ -1,5 +1,16 @@
 import "@supabase/functions-js/edge-runtime.d.ts";
 import { withSupabase } from "@supabase/server";
+import type { CreateRecipeInput } from "../../../shared/types/recipe.ts";
+
+type RecipeFromTextResult = Pick<
+	CreateRecipeInput,
+	| "title"
+	| "servings"
+	| "prepTimeInSec"
+	| "cookTimeInSec"
+	| "ingredients"
+	| "instructions"
+>;
 
 export default {
 	fetch: withSupabase({ auth: "user" }, async (req) => {
