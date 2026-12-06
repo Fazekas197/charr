@@ -35,7 +35,7 @@
 			servings: s.servings || 1,
 			prepTimeInSec: s.prepTimeInSec || null,
 			cookTimeInSec: s.cookTimeInSec || null,
-			source: s.source,
+			source: s.source ?? "",
 			photo: s.photoFile,
 			ingredients: parsed.ingredients,
 			instructions: parsed.steps,
