@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "~~/shared/types/database.types";
+import type { RecipeFromTextResult } from "~~/shared/types/recipe";
 
 export type ParsedRecipe = {
 	ingredients: {
@@ -26,7 +27,7 @@ export async function parseRecipeText(
 export async function generateRecipe(
 	supabase: SupabaseClient<Database>,
 	text: string,
-) {
+): Promise<RecipeFromTextResult> {
 	const { data, error } = await supabase.functions.invoke(
 		"recipe-from-text",
 		{
@@ -36,5 +37,5 @@ export async function generateRecipe(
 
 	if (error || !data) throw error ?? new Error("Empty response");
 
-	return data;
+	return data as RecipeFromTextResult;
 }

@@ -2,16 +2,7 @@ import "@supabase/functions-js/edge-runtime.d.ts";
 import { z } from "npm:zod@3";
 import { withSupabase } from "@supabase/server";
 import type { CreateRecipeInput } from "../../../shared/types/recipe.ts";
-
-type RecipeFromTextResult = Pick<
-	CreateRecipeInput,
-	| "title"
-	| "servings"
-	| "prepTimeInSec"
-	| "cookTimeInSec"
-	| "ingredients"
-	| "instructions"
->;
+import type { RecipeFromTextResult } from "../../../shared/types/recipe.ts";
 
 const SYSPROMPT = `
 You are a recipe extraction engine. Your task is to extract and structure a recipe from the text provided by the user.

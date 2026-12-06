@@ -64,3 +64,13 @@ export type UpdateRecipeInput = Omit<
 		recipeIngredientId: number | null;
 	})[];
 };
+
+export type RecipeFromTextResult = Pick<
+	CreateRecipeInput,
+	| "title"
+	| "servings"
+	| "prepTimeInSec"
+	| "cookTimeInSec"
+	| "ingredients"
+	| "instructions"
+>;
