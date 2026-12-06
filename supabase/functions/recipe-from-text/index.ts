@@ -5,10 +5,10 @@ console.log("Hello from Functions!");
 
 export default {
 	fetch: withSupabase({ auth: "user" }, async (req) => {
-		const { name } = await req.json();
+		const { text } = await req.json();
 
 		return Response.json({
-			message: `Hello ${name}!`,
+			message: `Hello ${text}!`,
 		});
 	}),
 };
