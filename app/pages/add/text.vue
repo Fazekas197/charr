@@ -6,15 +6,34 @@
 			class="text-white/50"
 			label="A caption, blog or any form of text"
 		>
-			<UTextarea placeholder="Paste a link" size="xl" :rows="7" />
+			<UTextarea
+				placeholder="Paste a link"
+				size="xl"
+				:rows="7"
+				v-model="form.recipeText"
+			/>
 		</UFormField>
 
 		<UFormField class="text-white/50" label="Source link (optional)">
-			<UInput placeholder="Paste a link" size="xl" />
+			<UInput
+				placeholder="Paste a link"
+				size="xl"
+				v-model="form.source"
+			/>
 		</UFormField>
 	</NuxtLayout>
 </template>
 
-<script setup>
+<script setup lang="ts">
 	definePageMeta({ layout: false });
+
+	interface Form {
+		recipeText: string;
+		source: string;
+	}
+
+	const form = ref<Form>({
+		recipeText: "",
+		source: "",
+	});
 </script>
