@@ -1,5 +1,5 @@
-import type { Collection } from "./collection";
-import type { Tag } from "./tags";
+import type { Collection } from "./collection.ts";
+import type { Tag } from "./tags.ts";
 
 export type RecipeDetail = {
 	id: number;
