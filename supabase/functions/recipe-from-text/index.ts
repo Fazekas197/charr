@@ -58,6 +58,7 @@ IMPORTANT:
 - Estimating servings and preparation/cooking times is allowed.
 - Inventing ingredients, quantities, or preparation steps is not allowed.
 - When information is genuinely unavailable, use null or an empty array as specified by the schema.
+- If an ingredient has a quantity with a unit that is not supported by the allowed measurement enum, set both qty and qty_measurement to null and preserve the complete quantity and unit in the ingredient name. For example, "3 cloves garlic" should become { name: "3 cloves garlic", qty: null, qty_measurement: null }.
 `;
 
 const UNITS = ["g", "kg", "ml", "l", "tsp", "tbsp", "pcs", "pinch"] as const;
