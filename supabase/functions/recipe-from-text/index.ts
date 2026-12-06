@@ -88,7 +88,7 @@ const responseJsonSchema = {
 					additionalProperties: false,
 					required: ["step_nr", "step_text"],
 					properties: {
-						step_nr: { type: "integer" },
+						step_nr: { type: "integer", minimum: 1 },
 						step_text: { type: "string" },
 					},
 				},
