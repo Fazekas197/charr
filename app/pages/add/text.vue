@@ -36,4 +36,6 @@
 		recipeText: "",
 		source: "",
 	});
+
+	function submit() {}
 </script>

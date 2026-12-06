@@ -22,3 +22,19 @@ export async function parseRecipeText(
 	if (error || !data) throw error ?? new Error("Empty response");
 	return data as ParsedRecipe;
 }
+
+export async function generateRecipe(
+	supabase: SupabaseClient<Database>,
+	text: string,
+) {
+	const { data, error } = await supabase.functions.invoke(
+		"recipe-from-text",
+		{
+			body: { text },
+		},
+	);
+
+	if (error || !data) throw error ?? new Error("Empty response");
+
+	return data;
+}
