@@ -26,8 +26,7 @@ export function toCollection(r: CollectionRow): Collection {
 		name: r.name ?? "",
 		recipeCount: links.length,
 		imgPath:
-			links.find((l) => l.recipes?.img_path)?.recipes?.img_path ??
-			"collectionCover.png",
+			links.find((l) => l.recipes?.img_path)?.recipes?.img_path ?? "",
 	};
 }
 
