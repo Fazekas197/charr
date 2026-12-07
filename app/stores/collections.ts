@@ -32,10 +32,31 @@ export const useCollectionStore = defineStore("collections", () => {
 		return collection;
 	}
 
+	async function deleteCollectionById(collectionId: number) {
+		try {
+			const profileId = useProfileId();
+			const collection = getCollectionById(collectionId);
+			if (!collection) throw new Error("Collection not found");
+
+			const { error } = await deleteCollectionQuery(
+				supabase,
+				collectionId,
+				profileId,
+			);
+			if (error) throw error;
+			collections.value = collections.value.filter(
+				(c) => c.id !== collectionId,
+			);
+		} catch (error) {
+			console.error("Error deleting collection:", error);
+		}
+	}
+
 	return {
 		collections,
 		fetchCollections,
 		getCollectionById,
 		fetchCollectionById,
+		deleteCollectionById,
 	};
 });

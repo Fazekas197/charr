@@ -1,11 +1,28 @@
 <template>
-	<div class="flex items-baseline gap-x-2">
-		<NuxtLink to="/collections">
-			<UIcon
-				name="material-symbols:arrow-circle-left-outline-rounded"
-				class="size-7"
-		/></NuxtLink>
-		<h1 class="text-4xl font-sencodary">{{ collection.name }}</h1>
+	<div class="flex justify-between">
+		<div class="flex items-baseline-last gap-x-2">
+			<NuxtLink to="/collections">
+				<UIcon
+					name="material-symbols:arrow-circle-left-outline-rounded"
+					class="size-7"
+			/></NuxtLink>
+			<h1 class="text-4xl font-sencodary">{{ collection.name }}</h1>
+		</div>
+		<UPopover>
+			<UIcon name="i-heroicons-ellipsis-vertical" class="size-8" />
+
+			<template #content>
+				<UButton
+					label="Delete"
+					variant="link"
+					class="rounded-none bg-transparent text-red-500"
+					@click="
+						collectionStore.deleteCollectionById(id);
+						navigateTo('/collections');
+					"
+				/>
+			</template>
+		</UPopover>
 	</div>
 	<div class="grid grid-cols-2 gap-4">
 		<RecipeCard

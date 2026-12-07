@@ -30,3 +30,14 @@ export function toCollection(r: CollectionRow): Collection {
 			"collectionCover.png",
 	};
 }
+
+export const deleteCollectionQuery = (
+	supabase: SupabaseClient<Database>,
+	collectionId: number,
+	profileId: string,
+) =>
+	supabase
+		.from("collections")
+		.delete()
+		.eq("id", collectionId)
+		.eq("profile_id", profileId);
