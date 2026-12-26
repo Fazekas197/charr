@@ -49,6 +49,8 @@
 	});
 
 	const submitting = ref(false);
+	const toast = useToast();
+
 	async function onSubmit() {
 		if (submitting.value) return;
 		submitting.value = true;
@@ -79,6 +81,11 @@
 			const recipeId = await recipeStore.addRecipe(finalObject);
 			await navigateTo(`/recipe/${recipeId}`);
 		} catch (error) {
+			toast.add({
+				title: "An error has occurred",
+				description: `There has been an error importing the recipe`,
+				color: "error",
+			});
 			console.error(error);
 		} finally {
 			submitting.value = false;
